@@ -90,3 +90,15 @@ A2 在 A1 后拟合一组跨单元共享的低频岩石密度残差。深度坐�
 表中为逐母样本指标的中位数，单位同前。210 例拟合没有发现超出物性范围的 A2 岩石格点。A2 分场景 gz 中位数仍有 1.67–2.41 mGal，已高于当前 0.05 mGal 观测噪声。A2 仅为表示诊断，不引入新的正式训练先验。下一步应先查明少量参考柱引起的局部高频残差和拟合几何残差各占多少，再选择概率表示。
 
 在已核验缓存上执行 `PYTHONPATH=. python scripts/projection_gate.py --count 30 --workers 3`。进程用时 189.45 秒，单工作进程峰值 RSS 1,287,492 KiB，详见[分场景汇总](results/projection_geometry_30.json)。保留全部 210 例，不以误差筛选样本。另以两个工作进程按校验通过的顺序拟合全量 A1 标签并记录不支持的拓扑，尚未启动该路线长训。
+
+## 全量投影清单
+
+已对索引中全部 10,000 例逐个登记。5,831 例拟合成功，另 4,169 例为多层组，按规定标记 unsupported_topology，意外失败为 0。全量标签仅保存在服务器。两进程在等候校验与拟合期间共运行 2,628.64 秒，单工作进程最大 RSS 1,806,152 KiB。分场景和分 split 统计见[投影报告](results/projections.summary.json)。标签保留原划分，共 4,665 个训练、583 个验证和 583 个测试母样本。投影本身与推理完全分离。
+
+全量审核完成后可用 README 中的 build-labels 命令在新输出路径复现。若需与慢盘缓存同时执行，使用下面的命令。脚本等待 cache_check.py 原子发布已核验的批次再拟合，检测到索引变更或缺失即停止。
+
+```bash
+python -m gravity_bayes.models.a_projection --data-root "$CACHE_ROOT" \
+  --output "$RUN_ROOT/projections.jsonl" --workers 2 --true-partition \
+  --cache-progress "$RUN_ROOT/audit/cache.json"
+```

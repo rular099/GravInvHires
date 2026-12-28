@@ -44,3 +44,10 @@ A1 先用 `python -m gravity_bayes.cli build-labels --config configs/a_general_v
 ## 45 交接
 
 在服务器项目目录先 `source scripts/env45.sh`，用高速盘上的同版本源码快照作为工作目录。值以实际部署为准。队列用 `CODE_VERSION` 记录提交，`bash scripts/queue45.sh` 依次运行 A-code 与 B0 三个种子，随后独立训练不含重力的 A-code 对照。每轮开始校验分支准入状态。活动目录为 `$RUN_ROOT/train`，按运行名查看 metrics.jsonl、heartbeat.json、last.pt、best.pt。需要暂停时创建 `$CACHE_ROOT/PAUSE`，训练器在下个十步检查点保存并停止，清除该文件并用相同版本重新启动队列即可恢复。不要并行启动同一张卡上的其他训练。
+
+## 运行核验
+
+- [分阶段准入表](docs/ACCEPTANCE.md)列明已覆盖的测试和研究限制。
+- [A-code 场景 1](https://github.com/rular099/GravInvHires/tree/exp/acode)、[B0](https://github.com/rular099/GravInvHires/tree/exp/b-grid)、[A-projection](https://github.com/rular099/GravInvHires/tree/exp/a-general) 的分支入口各自选择配置。不同分支共享数据契约，模型参数独立。
+- 全量审计和拟合标签后执行 `PYTHONPATH=. python scripts/check_routes.py` 检查划分包含关系、同一验证样本的软柱输入一致性与 B0 全量统计下的反传。
+- 已启动的队列固定在提交 `9f2025f` 的固定代码快照。后续新增的批次等待机制更改了投影模块的源码哈希，必须用原快照恢复该队列。新实验使用当前分支的新运行目录。

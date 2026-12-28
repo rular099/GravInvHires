@@ -1,0 +1,121 @@
+[
+  {
+    "name": "n",
+    "unit": "count",
+    "source_path": "depth_priors",
+    "active_when": "all",
+    "transform": "discrete",
+    "bounds": null,
+    "atom_policy": "group counts",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 0
+  },
+  {
+    "name": "theta",
+    "unit": "rad",
+    "source_path": "angle_deg",
+    "active_when": "all",
+    "transform": "interval",
+    "bounds": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "atom_policy": "seam",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 1
+  },
+  {
+    "name": "anchor",
+    "unit": "km",
+    "source_path": "depth_priors[][3]",
+    "active_when": "each horizon",
+    "transform": "first, log gaps",
+    "bounds": null,
+    "atom_policy": "none",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 2
+  },
+  {
+    "name": "slope",
+    "unit": "1",
+    "source_path": "constraints.orientations",
+    "active_when": "planar",
+    "transform": "bounded",
+    "bounds": null,
+    "atom_policy": "per style",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 3
+  },
+  {
+    "name": "fault",
+    "unit": "km,1,km",
+    "source_path": "fault",
+    "active_when": "6,7,9,10",
+    "transform": "signed bounded",
+    "bounds": null,
+    "atom_policy": "signed slip",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 4
+  },
+  {
+    "name": "fold",
+    "unit": "km,km,rad",
+    "source_path": "fold",
+    "active_when": "2,11",
+    "transform": "bounded",
+    "bounds": null,
+    "atom_policy": "half phase",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 5
+  },
+  {
+    "name": "intrusion",
+    "unit": "km",
+    "source_path": "intrusion",
+    "active_when": "8,11,12",
+    "transform": "bounded",
+    "bounds": null,
+    "atom_policy": "six coordinates",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 6
+  },
+  {
+    "name": "alpha",
+    "unit": "1",
+    "source_path": "rock_weight",
+    "active_when": "all",
+    "transform": "logit",
+    "bounds": [
+      0.54,
+      0.81
+    ],
+    "atom_policy": "none",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 7
+  },
+  {
+    "name": "density",
+    "unit": "kg/m3",
+    "source_path": "reference_kg_m3",
+    "active_when": "active rock",
+    "transform": "logit",
+    "bounds": [
+      1890,
+      3510
+    ],
+    "atom_policy": "endpoint atoms, Body families and special basement",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 8
+  },
+  {
+    "name": "eta",
+    "unit": "km",
+    "source_path": "constraints.points",
+    "active_when": "additional controls",
+    "transform": "audit only",
+    "bounds": null,
+    "atom_policy": "not a model input",
+    "geometry_group": "from recipe offline",
+    "canonical_order": 9
+  }
+]

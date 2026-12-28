@@ -1,0 +1,11 @@
+{
+  "rows": 10000,
+  "verified": 30000,
+  "errors": [],
+  "read_bytes": 56364981390,
+  "copied_bytes": 54527134167,
+  "complete": true,
+  "index_sha256": "2b09d264f1e03b7c5d1d1a2846952810f20af1ccc844ee9414a96cee07facc5b",
+  "elapsed_s": 4463.67,
+  "peak_rss_kib": 102968
+}
