@@ -1,0 +1,727 @@
+{
+  "step": 209,
+  "code_hash": "4e105eb406838e22a0641c7ddf5e3e49c157f876010d20ede09b9bc151d6e112",
+  "checkpoint_hash": "43e05ab3870858d390a2621fd5f29af4957f1aaa2eb346b31f0c0975f7554ac1",
+  "validation": 83,
+  "training_signatures": 9,
+  "checked": 92,
+  "all_condition_digests_identical": true,
+  "inverse_max": 1.7881393432617188e-06,
+  "max_logdet_residual": 6.67572021484375e-06,
+  "passed": true,
+  "elapsed_s": 93.75160291511565,
+  "peak_rss_kib": 1156780,
+  "scope": "C3-code gz_only, one training case per signature and every validation case",
+  "config": {
+    "route": "acode",
+    "profile": "C3-code",
+    "target_kind": "generator_parameters",
+    "microbatch": 16,
+    "effective_batch": 16,
+    "lr": 0.0002,
+    "weight_decay": 1e-05,
+    "warmup": 500,
+    "max_epochs": 300,
+    "max_steps": null,
+    "every_epochs": 5,
+    "every_steps": null,
+    "patience": 15,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 0.0,
+      "well_bias": 0.0,
+      "subtract_mean": true
+    },
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "active joint NLL",
+    "sampler_nfe": null,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729,
+      2718,
+      3141
+    ],
+    "decoder": "compact_analytic_s1",
+    "extra_physics_loss_weight": 0.0
+  },
+  "rows": [
+    {
+      "id": "D00011",
+      "split": "train",
+      "inverse_max": 1.1622905731201172e-06,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 32.86713790893555
+    },
+    {
+      "id": "D00018",
+      "split": "train",
+      "inverse_max": 2.384185791015625e-07,
+      "logdet_residual": 0.0,
+      "nll": 51.72268295288086
+    },
+    {
+      "id": "D00042",
+      "split": "train",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 3.814697265625e-06,
+      "nll": 58.65459060668945
+    },
+    {
+      "id": "D00074",
+      "split": "train",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 36.845191955566406
+    },
+    {
+      "id": "D00085",
+      "split": "train",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 33.58785629272461
+    },
+    {
+      "id": "D00142",
+      "split": "train",
+      "inverse_max": 1.7881393432617188e-06,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 36.258628845214844
+    },
+    {
+      "id": "D00254",
+      "split": "train",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 0.0,
+      "nll": 43.009979248046875
+    },
+    {
+      "id": "D01031",
+      "split": "train",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 52.35314178466797
+    },
+    {
+      "id": "D04353",
+      "split": "train",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 6.67572021484375e-06,
+      "nll": 51.242130279541016
+    },
+    {
+      "id": "D08003",
+      "split": "val",
+      "inverse_max": 3.5762786865234375e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 46.37460708618164
+    },
+    {
+      "id": "D08021",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 40.63774108886719
+    },
+    {
+      "id": "D08029",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 56.125431060791016
+    },
+    {
+      "id": "D08045",
+      "split": "val",
+      "inverse_max": 8.940696716308594e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 54.8581657409668
+    },
+    {
+      "id": "D08057",
+      "split": "val",
+      "inverse_max": 6.556510925292969e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 39.24544906616211
+    },
+    {
+      "id": "D08066",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 52.14890670776367
+    },
+    {
+      "id": "D08079",
+      "split": "val",
+      "inverse_max": 8.866190910339355e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 50.2681884765625
+    },
+    {
+      "id": "D08094",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 50.993656158447266
+    },
+    {
+      "id": "D08099",
+      "split": "val",
+      "inverse_max": 1.0728836059570312e-06,
+      "logdet_residual": 0.0,
+      "nll": 53.98347091674805
+    },
+    {
+      "id": "D08111",
+      "split": "val",
+      "inverse_max": 1.3113021850585938e-06,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 37.03392028808594
+    },
+    {
+      "id": "D08121",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 3.814697265625e-06,
+      "nll": 49.11317443847656
+    },
+    {
+      "id": "D08144",
+      "split": "val",
+      "inverse_max": 7.450580596923828e-07,
+      "logdet_residual": 3.814697265625e-06,
+      "nll": 34.02545166015625
+    },
+    {
+      "id": "D08147",
+      "split": "val",
+      "inverse_max": 1.430511474609375e-06,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 37.6645393371582
+    },
+    {
+      "id": "D08165",
+      "split": "val",
+      "inverse_max": 1.6689300537109375e-06,
+      "logdet_residual": 3.814697265625e-06,
+      "nll": 32.56837844848633
+    },
+    {
+      "id": "D08174",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 39.13153839111328
+    },
+    {
+      "id": "D08181",
+      "split": "val",
+      "inverse_max": 3.8743019104003906e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 56.05339813232422
+    },
+    {
+      "id": "D08202",
+      "split": "val",
+      "inverse_max": 7.450580596923828e-07,
+      "logdet_residual": 5.7220458984375e-06,
+      "nll": 45.99292755126953
+    },
+    {
+      "id": "D08216",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 60.519447326660156
+    },
+    {
+      "id": "D08221",
+      "split": "val",
+      "inverse_max": 8.344650268554688e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 47.812808990478516
+    },
+    {
+      "id": "D08231",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 51.12807083129883
+    },
+    {
+      "id": "D08245",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 0.0,
+      "nll": 29.820232391357422
+    },
+    {
+      "id": "D08257",
+      "split": "val",
+      "inverse_max": 6.854534149169922e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 36.941864013671875
+    },
+    {
+      "id": "D08268",
+      "split": "val",
+      "inverse_max": 6.258487701416016e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 53.60552215576172
+    },
+    {
+      "id": "D08286",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 49.546119689941406
+    },
+    {
+      "id": "D08291",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 43.54067611694336
+    },
+    {
+      "id": "D08303",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 43.730621337890625
+    },
+    {
+      "id": "D08317",
+      "split": "val",
+      "inverse_max": 4.3213367462158203e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 35.17788314819336
+    },
+    {
+      "id": "D08329",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 0.0,
+      "nll": 53.005287170410156
+    },
+    {
+      "id": "D08348",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 38.466697692871094
+    },
+    {
+      "id": "D08355",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 44.77711868286133
+    },
+    {
+      "id": "D08367",
+      "split": "val",
+      "inverse_max": 4.172325134277344e-07,
+      "logdet_residual": 1.430511474609375e-06,
+      "nll": 49.08221435546875
+    },
+    {
+      "id": "D08380",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 42.33021545410156
+    },
+    {
+      "id": "D08394",
+      "split": "val",
+      "inverse_max": 1.296401023864746e-06,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 57.37452697753906
+    },
+    {
+      "id": "D08398",
+      "split": "val",
+      "inverse_max": 3.5762786865234375e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 61.997535705566406
+    },
+    {
+      "id": "D08410",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 0.0,
+      "nll": 52.63982391357422
+    },
+    {
+      "id": "D08428",
+      "split": "val",
+      "inverse_max": 6.854534149169922e-07,
+      "logdet_residual": 5.245208740234375e-06,
+      "nll": 63.65349578857422
+    },
+    {
+      "id": "D08444",
+      "split": "val",
+      "inverse_max": 5.885958671569824e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 44.187477111816406
+    },
+    {
+      "id": "D08451",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 3.814697265625e-06,
+      "nll": 44.45376205444336
+    },
+    {
+      "id": "D08468",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 0.0,
+      "nll": 45.21296691894531
+    },
+    {
+      "id": "D08480",
+      "split": "val",
+      "inverse_max": 5.103647708892822e-07,
+      "logdet_residual": 0.0,
+      "nll": 53.43922424316406
+    },
+    {
+      "id": "D08491",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 1.430511474609375e-06,
+      "nll": 38.63858413696289
+    },
+    {
+      "id": "D08494",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 0.0,
+      "nll": 50.88920593261719
+    },
+    {
+      "id": "D08516",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 39.38224792480469
+    },
+    {
+      "id": "D08519",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 67.3116455078125
+    },
+    {
+      "id": "D08533",
+      "split": "val",
+      "inverse_max": 7.748603820800781e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 34.34040069580078
+    },
+    {
+      "id": "D08542",
+      "split": "val",
+      "inverse_max": 3.5762786865234375e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 38.36743927001953
+    },
+    {
+      "id": "D08561",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 31.749858856201172
+    },
+    {
+      "id": "D08571",
+      "split": "val",
+      "inverse_max": 7.748603820800781e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 40.066192626953125
+    },
+    {
+      "id": "D08584",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 44.74333953857422
+    },
+    {
+      "id": "D08590",
+      "split": "val",
+      "inverse_max": 8.344650268554688e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 31.805286407470703
+    },
+    {
+      "id": "D08611",
+      "split": "val",
+      "inverse_max": 1.1920928955078125e-06,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 50.278465270996094
+    },
+    {
+      "id": "D08624",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 39.516807556152344
+    },
+    {
+      "id": "D08636",
+      "split": "val",
+      "inverse_max": 1.3113021850585938e-06,
+      "logdet_residual": 0.0,
+      "nll": 31.020179748535156
+    },
+    {
+      "id": "D08643",
+      "split": "val",
+      "inverse_max": 3.5762786865234375e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 37.68574523925781
+    },
+    {
+      "id": "D08652",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 0.0,
+      "nll": 42.45579147338867
+    },
+    {
+      "id": "D08667",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 39.554222106933594
+    },
+    {
+      "id": "D08676",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 3.337860107421875e-06,
+      "nll": 47.937644958496094
+    },
+    {
+      "id": "D08686",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 62.592689514160156
+    },
+    {
+      "id": "D08706",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 60.70436096191406
+    },
+    {
+      "id": "D08710",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 51.27403259277344
+    },
+    {
+      "id": "D08732",
+      "split": "val",
+      "inverse_max": 1.7881393432617188e-06,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 41.0423469543457
+    },
+    {
+      "id": "D08740",
+      "split": "val",
+      "inverse_max": 3.5762786865234375e-07,
+      "logdet_residual": 0.0,
+      "nll": 53.744449615478516
+    },
+    {
+      "id": "D08755",
+      "split": "val",
+      "inverse_max": 6.556510925292969e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 61.371482849121094
+    },
+    {
+      "id": "D08758",
+      "split": "val",
+      "inverse_max": 8.642673492431641e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 47.7668342590332
+    },
+    {
+      "id": "D08778",
+      "split": "val",
+      "inverse_max": 1.0728836059570312e-06,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 34.08750534057617
+    },
+    {
+      "id": "D08791",
+      "split": "val",
+      "inverse_max": 8.419156074523926e-07,
+      "logdet_residual": 0.0,
+      "nll": 40.285099029541016
+    },
+    {
+      "id": "D08793",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 34.189857482910156
+    },
+    {
+      "id": "D08806",
+      "split": "val",
+      "inverse_max": 2.384185791015625e-07,
+      "logdet_residual": 0.0,
+      "nll": 45.18781280517578
+    },
+    {
+      "id": "D08818",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 2.384185791015625e-06,
+      "nll": 37.222572326660156
+    },
+    {
+      "id": "D08837",
+      "split": "val",
+      "inverse_max": 7.748603820800781e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 59.71025085449219
+    },
+    {
+      "id": "D08845",
+      "split": "val",
+      "inverse_max": 3.0105002224445343e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 48.55609893798828
+    },
+    {
+      "id": "D08857",
+      "split": "val",
+      "inverse_max": 3.5762786865234375e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 36.69567108154297
+    },
+    {
+      "id": "D08867",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 3.337860107421875e-06,
+      "nll": 32.61957931518555
+    },
+    {
+      "id": "D08887",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 38.346656799316406
+    },
+    {
+      "id": "D08891",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 4.76837158203125e-07,
+      "nll": 44.326629638671875
+    },
+    {
+      "id": "D08904",
+      "split": "val",
+      "inverse_max": 2.384185791015625e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 33.53814697265625
+    },
+    {
+      "id": "D08923",
+      "split": "val",
+      "inverse_max": 7.152557373046875e-07,
+      "logdet_residual": 0.0,
+      "nll": 55.350616455078125
+    },
+    {
+      "id": "D08930",
+      "split": "val",
+      "inverse_max": 9.5367431640625e-07,
+      "logdet_residual": 2.86102294921875e-06,
+      "nll": 41.02508544921875
+    },
+    {
+      "id": "D08937",
+      "split": "val",
+      "inverse_max": 5.513429641723633e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 36.646202087402344
+    },
+    {
+      "id": "D08957",
+      "split": "val",
+      "inverse_max": 4.76837158203125e-07,
+      "logdet_residual": 1.430511474609375e-06,
+      "nll": 31.712703704833984
+    },
+    {
+      "id": "D08966",
+      "split": "val",
+      "inverse_max": 5.960464477539062e-07,
+      "logdet_residual": 1.9073486328125e-06,
+      "nll": 39.65498352050781
+    },
+    {
+      "id": "D08976",
+      "split": "val",
+      "inverse_max": 1.6689300537109375e-06,
+      "logdet_residual": 3.814697265625e-06,
+      "nll": 50.977272033691406
+    },
+    {
+      "id": "D08989",
+      "split": "val",
+      "inverse_max": 4.3958425521850586e-07,
+      "logdet_residual": 9.5367431640625e-07,
+      "nll": 37.612308502197266
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "passed": true,
+  "phase": "C2 parity + B0 CPU gradient with full training statistics",
+  "config": {
+    "route": "b0",
+    "profile": "C2",
+    "target_kind": "absolute_density",
+    "microbatch": 8,
+    "effective_batch": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup": 2000,
+    "max_epochs": null,
+    "max_steps": 100000,
+    "every_epochs": null,
+    "every_steps": 2000,
+    "patience": 20,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 20.0,
+      "well_bias": 10.0,
+      "subtract_mean": true
+    },
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "conditional FM",
+    "sampler_nfe": 32,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729,
+      2718,
+      3141
+    ],
+    "decoder": "Heun",
+    "extra_physics_loss_weight": 0.0
+  },
+  "source_scope": "all",
+  "index_hash": "2b09d264f1e03b7c5d1d1a2846952810f20af1ccc844ee9414a96cee07facc5b",
+  "order": [
+    "acode",
+    "b0",
+    "projection"
+  ],
+  "sizes": {
+    "train": [
+      666,
+      8000,
+      4665
+    ],
+    "val": [
+      83,
+      1000,
+      583
+    ],
+    "test": [
+      84,
+      1000,
+      583
+    ]
+  },
+  "validation_keys": [
+    "D08003",
+    "D08001",
+    "D08004",
+    "D08006",
+    "D08007",
+    "D08009",
+    "D08002"
+  ],
+  "split_hash": "fdafac13da9bb057b6799236e40e4f8771214d83cb344abac4b0f96ffdff38a7",
+  "real_batch": 1,
+  "optimizer_steps": 0,
+  "device": "cpu",
+  "elapsed_s": 11.540694059804082,
+  "initial": {
+    "rss_peak_kib": 1023188,
+    "available": 102326689792,
+    "io": {
+      "rchar": 109097908,
+      "wchar": 117,
+      "read_bytes": 477450240,
+      "write_bytes": 0
+    }
+  },
+  "peak": {
+    "rss_peak_kib": 1910364,
+    "available": 101797453824,
+    "io": {
+      "rchar": 159682710,
+      "wchar": 117,
+      "read_bytes": 490115072,
+      "write_bytes": 0
+    }
+  },
+  "grad_norm": 1.2477490901947021,
+  "loss": 3.3966267108917236
+}
