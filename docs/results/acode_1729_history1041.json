@@ -1,0 +1,2328 @@
+{
+  "config": {
+    "route": "acode",
+    "profile": "C3-code",
+    "target_kind": "generator_parameters",
+    "microbatch": 16,
+    "effective_batch": 16,
+    "lr": 0.0002,
+    "weight_decay": 1e-05,
+    "warmup": 500,
+    "max_epochs": 300,
+    "max_steps": null,
+    "every_epochs": 5,
+    "every_steps": null,
+    "patience": 15,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 0.0,
+      "well_bias": 0.0,
+      "subtract_mean": true
+    },
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "active joint NLL",
+    "sampler_nfe": null,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729,
+      2718,
+      3141
+    ],
+    "decoder": "compact_analytic_s1",
+    "extra_physics_loss_weight": 0.0
+  },
+  "revision": "9f2025fcf01fee7e92f9cfffc9502ad306a01354",
+  "source_hash": "4e105eb406838e22a0641c7ddf5e3e49c157f876010d20ede09b9bc151d6e112",
+  "split_hash": "41a9a9d9e1f91eb85f260456012ae166575d1b58e6c66bc38d7eefb87b36bb65",
+  "last_logged_train_step": 1025,
+  "last_logged_training_loss": 45.38677215576172,
+  "peak_resources": {
+    "rss_peak_kib": 4366488,
+    "allocated_peak": 3167970304,
+    "reserved_peak": 3774873600,
+    "free_vram": 59686047744,
+    "total_vram": 68702699520,
+    "available": 101275684864,
+    "io": {
+      "rchar": 181234359884,
+      "wchar": 866836006,
+      "read_bytes": 10796797952,
+      "write_bytes": 0
+    }
+  },
+  "validation": [
+    {
+      "step": 209,
+      "validation_loss": 45.06804427181382,
+      "full": false,
+      "posterior": {
+        "absolute_rmse": 94.24762344360352,
+        "angle_mae_deg": 87.68414974212646,
+        "anomaly_rmse": 67.83804178237915,
+        "background_rmse": 62.185275077819824,
+        "contrast_rmse": 64.29727125167847,
+        "count_brier": 0.7614707425236702,
+        "count_correct": 0.0,
+        "count_p_true": 0.244575971737504,
+        "cover50": 0.5080195553600788,
+        "cover80": 0.8116569519042969,
+        "cover90": 0.8613902032375336,
+        "cover95": 0.9142313376069069,
+        "crps": 56.00380897521973,
+        "deep_anomaly_relative": 0.8831030577421188,
+        "draws": 32.0,
+        "encode_s": 0.03024549304973334,
+        "gxz_edge_rms": 7.682695031166077,
+        "gxz_interior_rms": 2.8683094829320908,
+        "gxz_rms": 4.2296512722969055,
+        "gyz_edge_rms": 6.99016660451889,
+        "gyz_interior_rms": 2.3667856603860855,
+        "gyz_rms": 3.7188538759946823,
+        "gz_edge_rms": 25.460912823677063,
+        "gz_interior_rms": 26.31054413318634,
+        "gz_rms": 26.151803016662598,
+        "gzz_edge_rms": 9.292643129825592,
+        "gzz_interior_rms": 7.45125138759613,
+        "gzz_rms": 7.835691213607788,
+        "holdout_rmse": 95.68102645874023,
+        "horizon_km_given_n_cover50": 0.5428571589291096,
+        "horizon_km_given_n_cover80": 0.7517857421189547,
+        "horizon_km_given_n_cover90": 0.7946428749710321,
+        "horizon_km_given_n_cover95": 0.8125000093132257,
+        "horizon_km_given_n_crps": 0.517493586987257,
+        "horizon_km_given_n_median_mae": 0.711589016020298,
+        "horizon_km_given_n_width50": 1.057233989238739,
+        "horizon_km_given_n_width80": 1.8586931377649307,
+        "horizon_km_given_n_width90": 2.185555726289749,
+        "horizon_km_given_n_width95": 2.354927197098732,
+        "io_s": 0.02841748809441924,
+        "median_mae": 77.22598934173584,
+        "parameter_sample_s": 0.05383145611267537,
+        "posterior_sd": 128.86939144134521,
+        "query_voxels": 10008.0,
+        "rock_kg_m3_given_n_cover50": 0.5052083432674408,
+        "rock_kg_m3_given_n_cover80": 0.758928582072258,
+        "rock_kg_m3_given_n_cover90": 0.8080357238650322,
+        "rock_kg_m3_given_n_cover95": 0.8392857238650322,
+        "rock_kg_m3_given_n_crps": 68.61811923980713,
+        "rock_kg_m3_given_n_median_mae": 92.48252010345459,
+        "rock_kg_m3_given_n_width50": 173.44455909729004,
+        "rock_kg_m3_given_n_width80": 305.50367736816406,
+        "rock_kg_m3_given_n_width90": 353.9997444152832,
+        "rock_kg_m3_given_n_width95": 378.6012191772461,
+        "same_count_draws": 7.0,
+        "sample_render_and_export_s": 0.07063656498212367,
+        "scoring_s": 0.056674096966162324,
+        "seam_case": 0.125,
+        "slope_alpha_cover50": 0.5625,
+        "slope_alpha_cover80": 0.6875,
+        "slope_alpha_cover90": 0.75,
+        "slope_alpha_cover95": 0.75,
+        "total_s": 0.23980603751260787,
+        "unknown_rmse": 101.86592292785645,
+        "whitened_rms": 523.0361099243164,
+        "width50": 153.64043426513672,
+        "width80": 287.1079902648926,
+        "width90": 374.19717025756836,
+        "width95": 459.9459991455078
+      },
+      "case_count": 8,
+      "score": 45.10665406857628,
+      "best": 45.10665406857628,
+      "patience_used": 0,
+      "ci95_by_parent": {
+        "absolute_rmse": [
+          84.78754246234894,
+          102.77799158096313
+        ],
+        "angle_mae_deg": [
+          80.04696354866027,
+          95.69029555320739
+        ],
+        "anomaly_rmse": [
+          58.30950355529785,
+          78.44456384181976
+        ],
+        "background_rmse": [
+          49.96082059144974,
+          76.64089176654815
+        ],
+        "contrast_rmse": [
+          60.47589769363403,
+          68.26241859197617
+        ],
+        "count_brier": [
+          0.7484325777739287,
+          0.7771010041236878
+        ],
+        "count_correct": [
+          0.0,
+          0.0
+        ],
+        "count_p_true": [
+          0.23627155581489206,
+          0.25231951531022784
+        ],
+        "cover50": [
+          0.4172884255647659,
+          0.611064479779452
+        ],
+        "cover80": [
+          0.7351148350164294,
+          0.8781551571562887
+        ],
+        "cover90": [
+          0.7837248424068093,
+          0.9340855853632092
+        ],
+        "cover95": [
+          0.8623834835365415,
+          0.9607965340837836
+        ],
+        "crps": [
+          50.089701008796695,
+          61.73967630863189
+        ],
+        "deep_anomaly_relative": [
+          0.8015013366937638,
+          0.9527487991377711
+        ],
+        "draws": [
+          32.0,
+          32.0
+        ],
+        "encode_s": [
+          0.012832924380199983,
+          0.06484667155600618
+        ],
+        "gxz_edge_rms": [
+          5.80365883409977,
+          9.391288742423058
+        ],
+        "gxz_interior_rms": [
+          2.203003080934286,
+          3.5374736819416284
+        ],
+        "gxz_rms": [
+          3.1363992266356946,
+          5.20380362123251
+        ],
+        "gyz_edge_rms": [
+          5.133690589666367,
+          9.074555483460426
+        ],
+        "gyz_interior_rms": [
+          1.7514205135405063,
+          3.0429070226848123
+        ],
+        "gyz_rms": [
+          2.801233122497797,
+          4.708302691578863
+        ],
+        "gz_edge_rms": [
+          19.236835154891015,
+          31.370194378495217
+        ],
+        "gz_interior_rms": [
+          20.16102859377861,
+          32.66755126714706
+        ],
+        "gz_rms": [
+          20.004750537872315,
+          32.351327657699585
+        ],
+        "gzz_edge_rms": [
+          7.097858972847462,
+          11.331821052730083
+        ],
+        "gzz_interior_rms": [
+          5.649727761745453,
+          9.14367969930172
+        ],
+        "gzz_rms": [
+          5.975724126398563,
+          9.726449531316756
+        ],
+        "holdout_rmse": [
+          87.37644171714783,
+          104.50259432792663
+        ],
+        "horizon_km_given_n_cover50": [
+          0.36785715161822735,
+          0.6910714507102966
+        ],
+        "horizon_km_given_n_cover80": [
+          0.5904762055724859,
+          0.8797619381919504
+        ],
+        "horizon_km_given_n_cover90": [
+          0.6002232380211353,
+          0.9348958430811762
+        ],
+        "horizon_km_given_n_cover95": [
+          0.6289583422243595,
+          0.9583333432674408
+        ],
+        "horizon_km_given_n_crps": [
+          0.37168028969317674,
+          0.7012354195117949
+        ],
+        "horizon_km_given_n_median_mae": [
+          0.5177931424230338,
+          0.9471186000853776
+        ],
+        "horizon_km_given_n_width50": [
+          0.8976317897439003,
+          1.2118485329672692
+        ],
+        "horizon_km_given_n_width80": [
+          1.6652845293283463,
+          2.0846198834478855
+        ],
+        "horizon_km_given_n_width90": [
+          1.9290187247097492,
+          2.4609285455197094
+        ],
+        "horizon_km_given_n_width95": [
+          2.0329724848270416,
+          2.6491651780903336
+        ],
+        "io_s": [
+          0.026535892972606234,
+          0.030182672780938447
+        ],
+        "median_mae": [
+          68.2152996301651,
+          86.18222143650056
+        ],
+        "parameter_sample_s": [
+          0.0517738508846378,
+          0.05740319888282101
+        ],
+        "posterior_sd": [
+          125.28391187191009,
+          132.2897875547409
+        ],
+        "query_voxels": [
+          9917.546875,
+          10100.8875
+        ],
+        "rock_kg_m3_given_n_cover50": [
+          0.4040178656578064,
+          0.6100260569714008
+        ],
+        "rock_kg_m3_given_n_cover80": [
+          0.6610305171459914,
+          0.8777343763038515
+        ],
+        "rock_kg_m3_given_n_cover90": [
+          0.7351190522313118,
+          0.8958333397284151
+        ],
+        "rock_kg_m3_given_n_cover95": [
+          0.761904776096344,
+          0.9166666716337204
+        ],
+        "rock_kg_m3_given_n_crps": [
+          56.711987829208375,
+          81.90411157608033
+        ],
+        "rock_kg_m3_given_n_median_mae": [
+          69.06140997409821,
+          112.50193464756012
+        ],
+        "rock_kg_m3_given_n_width50": [
+          160.81189560890198,
+          190.29427189826964
+        ],
+        "rock_kg_m3_given_n_width80": [
+          286.8255043029785,
+          326.40959281921386
+        ],
+        "rock_kg_m3_given_n_width90": [
+          336.661474609375,
+          372.89477891921996
+        ],
+        "rock_kg_m3_given_n_width95": [
+          359.615407371521,
+          397.72633199691774
+        ],
+        "same_count_draws": [
+          5.0,
+          9.375
+        ],
+        "sample_render_and_export_s": [
+          0.06922895234893076,
+          0.07326985575200524
+        ],
+        "scoring_s": [
+          0.026389514861511996,
+          0.11423627032781951
+        ],
+        "seam_case": [
+          0.0,
+          0.375
+        ],
+        "slope_alpha_cover50": [
+          0.375,
+          0.75
+        ],
+        "slope_alpha_cover80": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover90": [
+          0.4375,
+          1.0
+        ],
+        "slope_alpha_cover95": [
+          0.4375,
+          0.9375
+        ],
+        "total_s": [
+          0.18951901036780328,
+          0.3363202881562756
+        ],
+        "unknown_rmse": [
+          91.96036276817321,
+          111.18613650798798
+        ],
+        "whitened_rms": [
+          401.7450234413147,
+          656.4060570716857
+        ],
+        "width50": [
+          147.74478487968446,
+          158.34944314956664
+        ],
+        "width80": [
+          277.5389627456665,
+          297.0136155128479
+        ],
+        "width90": [
+          357.7201871871948,
+          389.78696594238284
+        ],
+        "width95": [
+          443.02507438659666,
+          476.5006220817566
+        ]
+      },
+      "count": {
+        "absolute_rmse": 8,
+        "angle_mae_deg": 8,
+        "anomaly_rmse": 8,
+        "background_rmse": 8,
+        "contrast_rmse": 8,
+        "count_brier": 8,
+        "count_correct": 8,
+        "count_p_true": 8,
+        "cover50": 8,
+        "cover80": 8,
+        "cover90": 8,
+        "cover95": 8,
+        "crps": 8,
+        "deep_anomaly_relative": 8,
+        "draws": 8,
+        "encode_s": 8,
+        "gxz_edge_rms": 8,
+        "gxz_interior_rms": 8,
+        "gxz_rms": 8,
+        "gyz_edge_rms": 8,
+        "gyz_interior_rms": 8,
+        "gyz_rms": 8,
+        "gz_edge_rms": 8,
+        "gz_interior_rms": 8,
+        "gz_rms": 8,
+        "gzz_edge_rms": 8,
+        "gzz_interior_rms": 8,
+        "gzz_rms": 8,
+        "holdout_rmse": 8,
+        "horizon_km_given_n_cover50": 8,
+        "horizon_km_given_n_cover80": 8,
+        "horizon_km_given_n_cover90": 8,
+        "horizon_km_given_n_cover95": 8,
+        "horizon_km_given_n_crps": 8,
+        "horizon_km_given_n_median_mae": 8,
+        "horizon_km_given_n_width50": 8,
+        "horizon_km_given_n_width80": 8,
+        "horizon_km_given_n_width90": 8,
+        "horizon_km_given_n_width95": 8,
+        "io_s": 8,
+        "median_mae": 8,
+        "parameter_sample_s": 8,
+        "posterior_sd": 8,
+        "query_voxels": 8,
+        "rock_kg_m3_given_n_cover50": 8,
+        "rock_kg_m3_given_n_cover80": 8,
+        "rock_kg_m3_given_n_cover90": 8,
+        "rock_kg_m3_given_n_cover95": 8,
+        "rock_kg_m3_given_n_crps": 8,
+        "rock_kg_m3_given_n_median_mae": 8,
+        "rock_kg_m3_given_n_width50": 8,
+        "rock_kg_m3_given_n_width80": 8,
+        "rock_kg_m3_given_n_width90": 8,
+        "rock_kg_m3_given_n_width95": 8,
+        "same_count_draws": 8,
+        "sample_render_and_export_s": 8,
+        "scoring_s": 8,
+        "seam_case": 8,
+        "slope_alpha_cover50": 8,
+        "slope_alpha_cover80": 8,
+        "slope_alpha_cover90": 8,
+        "slope_alpha_cover95": 8,
+        "total_s": 8,
+        "unknown_rmse": 8,
+        "whitened_rms": 8,
+        "width50": 8,
+        "width80": 8,
+        "width90": 8,
+        "width95": 8
+      },
+      "resources": {
+        "rss_peak_kib": 4356304,
+        "allocated_peak": 3120099328,
+        "reserved_peak": 3774873600,
+        "free_vram": 59686047744,
+        "total_vram": 68702699520,
+        "available": 98041057280,
+        "io": {
+          "rchar": 37818419136,
+          "wchar": 72253737,
+          "read_bytes": 9296089088,
+          "write_bytes": 0
+        }
+      }
+    },
+    {
+      "step": 417,
+      "validation_loss": 43.14347637130553,
+      "full": false,
+      "posterior": {
+        "absolute_rmse": 85.74773502349854,
+        "angle_mae_deg": 92.48343276977539,
+        "anomaly_rmse": 69.41610717773438,
+        "background_rmse": 47.48834800720215,
+        "contrast_rmse": 63.729411125183105,
+        "count_brier": 0.7463701963424683,
+        "count_correct": 0.25,
+        "count_p_true": 0.252310199663043,
+        "cover50": 0.5044665783643723,
+        "cover80": 0.7581190466880798,
+        "cover90": 0.8889042660593987,
+        "cover95": 0.9301656484603882,
+        "crps": 51.53810214996338,
+        "deep_anomaly_relative": 0.8893358111381531,
+        "draws": 32.0,
+        "encode_s": 0.012869183556176722,
+        "gxz_edge_rms": 7.951195120811462,
+        "gxz_interior_rms": 2.835786297917366,
+        "gxz_rms": 4.306485861539841,
+        "gyz_edge_rms": 7.933253139257431,
+        "gyz_interior_rms": 2.642217569053173,
+        "gyz_rms": 4.19732004404068,
+        "gz_edge_rms": 27.42189347743988,
+        "gz_interior_rms": 28.295863389968872,
+        "gz_rms": 28.13253617286682,
+        "gzz_edge_rms": 9.945286750793457,
+        "gzz_interior_rms": 7.987802624702454,
+        "gzz_rms": 8.396606266498566,
+        "holdout_rmse": 87.44194889068604,
+        "horizon_km_given_n_cover50": 0.37500000931322575,
+        "horizon_km_given_n_cover80": 0.6982142981141806,
+        "horizon_km_given_n_cover90": 0.7160714436322451,
+        "horizon_km_given_n_cover95": 0.7589285839349031,
+        "horizon_km_given_n_crps": 0.5489358901977539,
+        "horizon_km_given_n_median_mae": 0.7491810843348503,
+        "horizon_km_given_n_width50": 0.8762022629380226,
+        "horizon_km_given_n_width80": 1.673182636499405,
+        "horizon_km_given_n_width90": 1.9935711771249771,
+        "horizon_km_given_n_width95": 2.1579489409923553,
+        "io_s": 0.028623464284464717,
+        "median_mae": 73.78709506988525,
+        "parameter_sample_s": 0.053426687023602426,
+        "posterior_sd": 99.60432815551758,
+        "query_voxels": 10008.0,
+        "rock_kg_m3_given_n_cover50": 0.3883928656578064,
+        "rock_kg_m3_given_n_cover80": 0.7180059626698494,
+        "rock_kg_m3_given_n_cover90": 0.7492559626698494,
+        "rock_kg_m3_given_n_cover95": 0.7492559626698494,
+        "rock_kg_m3_given_n_crps": 61.67000389099121,
+        "rock_kg_m3_given_n_median_mae": 83.61579895019531,
+        "rock_kg_m3_given_n_width50": 130.3974723815918,
+        "rock_kg_m3_given_n_width80": 233.15004539489746,
+        "rock_kg_m3_given_n_width90": 278.5844669342041,
+        "rock_kg_m3_given_n_width95": 301.3182716369629,
+        "same_count_draws": 7.25,
+        "sample_render_and_export_s": 0.07062000373844057,
+        "scoring_s": 0.02603812888264656,
+        "seam_case": 0.125,
+        "slope_alpha_cover50": 0.5625,
+        "slope_alpha_cover80": 0.6875,
+        "slope_alpha_cover90": 0.6875,
+        "slope_alpha_cover95": 0.8125,
+        "total_s": 0.1915782974101603,
+        "unknown_rmse": 92.66182136535645,
+        "whitened_rms": 562.6502876281738,
+        "width50": 123.6056661605835,
+        "width80": 229.9194793701172,
+        "width90": 297.7850456237793,
+        "width95": 360.32363510131836
+      },
+      "case_count": 8,
+      "score": 43.15457210524613,
+      "best": 43.15457210524613,
+      "patience_used": 0,
+      "ci95_by_parent": {
+        "absolute_rmse": [
+          77.910791015625,
+          92.83620347976684
+        ],
+        "angle_mae_deg": [
+          85.33376195430756,
+          99.4336192369461
+        ],
+        "anomaly_rmse": [
+          58.95217418670654,
+          80.60180900096891
+        ],
+        "background_rmse": [
+          40.029925096035,
+          57.26712040901184
+        ],
+        "contrast_rmse": [
+          59.865261030197146,
+          67.82807574272155
+        ],
+        "count_brier": [
+          0.7250404208898544,
+          0.7666084539145231
+        ],
+        "count_correct": [
+          0.0,
+          0.625
+        ],
+        "count_p_true": [
+          0.24169514612294735,
+          0.2644876018166542
+        ],
+        "cover50": [
+          0.4107399280183017,
+          0.5949762825854122
+        ],
+        "cover80": [
+          0.6759883861988782,
+          0.8286370132118464
+        ],
+        "cover90": [
+          0.8436521580442786,
+          0.9261556651443243
+        ],
+        "cover95": [
+          0.8888727352023125,
+          0.9622925013303757
+        ],
+        "crps": [
+          46.425265681743625,
+          56.097818398475646
+        ],
+        "deep_anomaly_relative": [
+          0.8078459825366735,
+          0.9559231799095869
+        ],
+        "draws": [
+          32.0,
+          32.0
+        ],
+        "encode_s": [
+          0.012713355780579149,
+          0.013041837437776848
+        ],
+        "gxz_edge_rms": [
+          6.116055208444595,
+          9.643397465348244
+        ],
+        "gxz_interior_rms": [
+          2.139161989092827,
+          3.523661570996046
+        ],
+        "gxz_rms": [
+          3.2083124071359634,
+          5.333514156192541
+        ],
+        "gyz_edge_rms": [
+          5.850218316912651,
+          10.07646584957838
+        ],
+        "gyz_interior_rms": [
+          1.9794806754216552,
+          3.326364787109196
+        ],
+        "gyz_rms": [
+          3.2381105422973633,
+          5.118140711635351
+        ],
+        "gz_edge_rms": [
+          21.10825954079628,
+          33.34099945425987
+        ],
+        "gz_interior_rms": [
+          22.168809908628464,
+          34.789985817670804
+        ],
+        "gz_rms": [
+          22.064390391111374,
+          34.18989715576172
+        ],
+        "gzz_edge_rms": [
+          7.75127142071724,
+          11.863391336798667
+        ],
+        "gzz_interior_rms": [
+          6.097265623509884,
+          9.732083694636822
+        ],
+        "gzz_rms": [
+          6.435556121170521,
+          10.219351908564567
+        ],
+        "holdout_rmse": [
+          81.0539701461792,
+          94.22682526111603
+        ],
+        "horizon_km_given_n_cover50": [
+          0.25000000186264515,
+          0.4839285835623741
+        ],
+        "horizon_km_given_n_cover80": [
+          0.47331846426241103,
+          0.8875000104308128
+        ],
+        "horizon_km_given_n_cover90": [
+          0.5077083459123969,
+          0.8875000104308128
+        ],
+        "horizon_km_given_n_cover95": [
+          0.5653571520000696,
+          0.9253125064074993
+        ],
+        "horizon_km_given_n_crps": [
+          0.38021044312044977,
+          0.7372535454109309
+        ],
+        "horizon_km_given_n_median_mae": [
+          0.5614312971942127,
+          0.985174375772476
+        ],
+        "horizon_km_given_n_width50": [
+          0.767000075802207,
+          0.9839091312140226
+        ],
+        "horizon_km_given_n_width80": [
+          1.4859347093850375,
+          1.871430889889598
+        ],
+        "horizon_km_given_n_width90": [
+          1.7327327027916908,
+          2.253945031762123
+        ],
+        "horizon_km_given_n_width95": [
+          1.8107536036521197,
+          2.4477937791496513
+        ],
+        "io_s": [
+          0.027629225715645588,
+          0.02942712044750806
+        ],
+        "median_mae": [
+          65.72949466705322,
+          81.37296535968781
+        ],
+        "parameter_sample_s": [
+          0.05232300308998674,
+          0.0548412834003102
+        ],
+        "posterior_sd": [
+          95.44999904632569,
+          103.2279104232788
+        ],
+        "query_voxels": [
+          9917.546875,
+          10100.8875
+        ],
+        "rock_kg_m3_given_n_cover50": [
+          0.2394345300272107,
+          0.5026599806733429
+        ],
+        "rock_kg_m3_given_n_cover80": [
+          0.6126674205064774,
+          0.8368117604404687
+        ],
+        "rock_kg_m3_given_n_cover90": [
+          0.6316592415794731,
+          0.8721726262941956
+        ],
+        "rock_kg_m3_given_n_cover95": [
+          0.6331101324409246,
+          0.8910156313329934
+        ],
+        "rock_kg_m3_given_n_crps": [
+          49.33022471666336,
+          76.99794089794156
+        ],
+        "rock_kg_m3_given_n_median_mae": [
+          63.59549260139465,
+          104.2512645959854
+        ],
+        "rock_kg_m3_given_n_width50": [
+          116.87225623130799,
+          145.1707849740982
+        ],
+        "rock_kg_m3_given_n_width80": [
+          217.22071571350097,
+          249.4238636493683
+        ],
+        "rock_kg_m3_given_n_width90": [
+          261.36109309196473,
+          295.1189694404602
+        ],
+        "rock_kg_m3_given_n_width95": [
+          279.4312400817871,
+          330.256617641449
+        ],
+        "same_count_draws": [
+          5.184375,
+          9.631249999999994
+        ],
+        "sample_render_and_export_s": [
+          0.07018619528389536,
+          0.07120372383797076
+        ],
+        "scoring_s": [
+          0.025731144918245262,
+          0.02633067780698184
+        ],
+        "seam_case": [
+          0.0,
+          0.375
+        ],
+        "slope_alpha_cover50": [
+          0.375,
+          0.75
+        ],
+        "slope_alpha_cover80": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover90": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover95": [
+          0.625,
+          1.0
+        ],
+        "total_s": [
+          0.18979567217174917,
+          0.19329286509600935
+        ],
+        "unknown_rmse": [
+          85.7819813489914,
+          100.0608225107193
+        ],
+        "whitened_rms": [
+          445.35372562408446,
+          694.7947496414184
+        ],
+        "width50": [
+          120.42645263671875,
+          126.55246205329895
+        ],
+        "width80": [
+          225.14476261138915,
+          234.80101532936095
+        ],
+        "width90": [
+          287.39867277145385,
+          308.6874084472656
+        ],
+        "width95": [
+          342.86463098526,
+          378.22031288146974
+        ]
+      },
+      "count": {
+        "absolute_rmse": 8,
+        "angle_mae_deg": 8,
+        "anomaly_rmse": 8,
+        "background_rmse": 8,
+        "contrast_rmse": 8,
+        "count_brier": 8,
+        "count_correct": 8,
+        "count_p_true": 8,
+        "cover50": 8,
+        "cover80": 8,
+        "cover90": 8,
+        "cover95": 8,
+        "crps": 8,
+        "deep_anomaly_relative": 8,
+        "draws": 8,
+        "encode_s": 8,
+        "gxz_edge_rms": 8,
+        "gxz_interior_rms": 8,
+        "gxz_rms": 8,
+        "gyz_edge_rms": 8,
+        "gyz_interior_rms": 8,
+        "gyz_rms": 8,
+        "gz_edge_rms": 8,
+        "gz_interior_rms": 8,
+        "gz_rms": 8,
+        "gzz_edge_rms": 8,
+        "gzz_interior_rms": 8,
+        "gzz_rms": 8,
+        "holdout_rmse": 8,
+        "horizon_km_given_n_cover50": 8,
+        "horizon_km_given_n_cover80": 8,
+        "horizon_km_given_n_cover90": 8,
+        "horizon_km_given_n_cover95": 8,
+        "horizon_km_given_n_crps": 8,
+        "horizon_km_given_n_median_mae": 8,
+        "horizon_km_given_n_width50": 8,
+        "horizon_km_given_n_width80": 8,
+        "horizon_km_given_n_width90": 8,
+        "horizon_km_given_n_width95": 8,
+        "io_s": 8,
+        "median_mae": 8,
+        "parameter_sample_s": 8,
+        "posterior_sd": 8,
+        "query_voxels": 8,
+        "rock_kg_m3_given_n_cover50": 8,
+        "rock_kg_m3_given_n_cover80": 8,
+        "rock_kg_m3_given_n_cover90": 8,
+        "rock_kg_m3_given_n_cover95": 8,
+        "rock_kg_m3_given_n_crps": 8,
+        "rock_kg_m3_given_n_median_mae": 8,
+        "rock_kg_m3_given_n_width50": 8,
+        "rock_kg_m3_given_n_width80": 8,
+        "rock_kg_m3_given_n_width90": 8,
+        "rock_kg_m3_given_n_width95": 8,
+        "same_count_draws": 8,
+        "sample_render_and_export_s": 8,
+        "scoring_s": 8,
+        "seam_case": 8,
+        "slope_alpha_cover50": 8,
+        "slope_alpha_cover80": 8,
+        "slope_alpha_cover90": 8,
+        "slope_alpha_cover95": 8,
+        "total_s": 8,
+        "unknown_rmse": 8,
+        "whitened_rms": 8,
+        "width50": 8,
+        "width80": 8,
+        "width90": 8,
+        "width95": 8
+      },
+      "resources": {
+        "rss_peak_kib": 4366488,
+        "allocated_peak": 3167970304,
+        "reserved_peak": 3774873600,
+        "free_vram": 59686047744,
+        "total_vram": 68702699520,
+        "available": 101003927552,
+        "io": {
+          "rchar": 74614687710,
+          "wchar": 288952521,
+          "read_bytes": 10764337152,
+          "write_bytes": 0
+        }
+      }
+    },
+    {
+      "step": 625,
+      "validation_loss": 43.271034056881824,
+      "full": false,
+      "posterior": {
+        "absolute_rmse": 85.52778100967407,
+        "angle_mae_deg": 86.34962892532349,
+        "anomaly_rmse": 67.28263998031616,
+        "background_rmse": 49.7266047000885,
+        "contrast_rmse": 63.419334411621094,
+        "count_brier": 0.7538586929440498,
+        "count_correct": 0.25,
+        "count_p_true": 0.24856277741491795,
+        "cover50": 0.5067651644349098,
+        "cover80": 0.7606566399335861,
+        "cover90": 0.8715246245265007,
+        "cover95": 0.9210437685251236,
+        "crps": 51.90908432006836,
+        "deep_anomaly_relative": 0.8662455603480339,
+        "draws": 32.0,
+        "encode_s": 0.012610062025487423,
+        "gxz_edge_rms": 7.467403471469879,
+        "gxz_interior_rms": 2.740388512611389,
+        "gxz_rms": 4.0852790623903275,
+        "gyz_edge_rms": 7.01490044593811,
+        "gyz_interior_rms": 2.3446041867136955,
+        "gyz_rms": 3.716055855154991,
+        "gz_edge_rms": 25.160056710243225,
+        "gz_interior_rms": 26.022827744483948,
+        "gz_rms": 25.861732959747314,
+        "gzz_edge_rms": 9.11434018611908,
+        "gzz_interior_rms": 7.345691233873367,
+        "gzz_rms": 7.71426460146904,
+        "holdout_rmse": 86.86147117614746,
+        "horizon_km_given_n_cover50": 0.3321428634226322,
+        "horizon_km_given_n_cover80": 0.6880952510982752,
+        "horizon_km_given_n_cover90": 0.7517857272177935,
+        "horizon_km_given_n_cover95": 0.7517857272177935,
+        "horizon_km_given_n_crps": 0.49222271889448166,
+        "horizon_km_given_n_median_mae": 0.6680303253233433,
+        "horizon_km_given_n_width50": 0.805590070784092,
+        "horizon_km_given_n_width80": 1.480520449578762,
+        "horizon_km_given_n_width90": 1.7646484822034836,
+        "horizon_km_given_n_width95": 1.9100061506032944,
+        "io_s": 0.02647761022672057,
+        "median_mae": 73.9400544166565,
+        "parameter_sample_s": 0.05235079501289874,
+        "posterior_sd": 98.74253177642822,
+        "query_voxels": 10008.0,
+        "rock_kg_m3_given_n_cover50": 0.5029762051999569,
+        "rock_kg_m3_given_n_cover80": 0.7336309626698494,
+        "rock_kg_m3_given_n_cover90": 0.7827381044626236,
+        "rock_kg_m3_given_n_cover95": 0.7827381044626236,
+        "rock_kg_m3_given_n_crps": 61.9155535697937,
+        "rock_kg_m3_given_n_median_mae": 82.58243179321289,
+        "rock_kg_m3_given_n_width50": 133.10112380981445,
+        "rock_kg_m3_given_n_width80": 231.97732734680176,
+        "rock_kg_m3_given_n_width90": 270.63863945007324,
+        "rock_kg_m3_given_n_width95": 290.32292556762695,
+        "same_count_draws": 7.125,
+        "sample_render_and_export_s": 0.06998524209484458,
+        "scoring_s": 0.02550637605600059,
+        "seam_case": 0.125,
+        "slope_alpha_cover50": 0.625,
+        "slope_alpha_cover80": 0.6875,
+        "slope_alpha_cover90": 0.6875,
+        "slope_alpha_cover95": 0.75,
+        "total_s": 0.18693098274525255,
+        "unknown_rmse": 92.42133140563965,
+        "whitened_rms": 517.2346420288086,
+        "width50": 125.01164817810059,
+        "width80": 230.29875373840332,
+        "width90": 297.38927841186523,
+        "width95": 358.29216384887695
+      },
+      "case_count": 8,
+      "score": 43.29950943235532,
+      "best": 43.15457210524613,
+      "patience_used": 1,
+      "ci95_by_parent": {
+        "absolute_rmse": [
+          75.23202595710754,
+          93.53077208995819
+        ],
+        "angle_mae_deg": [
+          77.06872429847718,
+          96.4332603931427
+        ],
+        "anomaly_rmse": [
+          56.74498988389969,
+          78.88296165466309
+        ],
+        "background_rmse": [
+          40.11075196862221,
+          60.72381373643875
+        ],
+        "contrast_rmse": [
+          59.41356563568115,
+          67.5569483280182
+        ],
+        "count_brier": [
+          0.7301038244739175,
+          0.7750274302437902
+        ],
+        "count_correct": [
+          0.0,
+          0.625
+        ],
+        "count_p_true": [
+          0.23767534280195832,
+          0.26301798690110445
+        ],
+        "cover50": [
+          0.4138980836607516,
+          0.5999590245075523
+        ],
+        "cover80": [
+          0.6804143792018295,
+          0.8298741841688752
+        ],
+        "cover90": [
+          0.8327922862023115,
+          0.9090945541858673
+        ],
+        "cover95": [
+          0.8829709019511938,
+          0.950360763259232
+        ],
+        "crps": [
+          46.04176090955734,
+          56.42640060186386
+        ],
+        "deep_anomaly_relative": [
+          0.8094598647207022,
+          0.9158432520925999
+        ],
+        "draws": [
+          32.0,
+          32.0
+        ],
+        "encode_s": [
+          0.012551592141971924,
+          0.01269370316003915
+        ],
+        "gxz_edge_rms": [
+          5.436750094592571,
+          9.501190520823002
+        ],
+        "gxz_interior_rms": [
+          2.019442807883024,
+          3.4957138299942017
+        ],
+        "gxz_rms": [
+          2.862744274362922,
+          5.227236822620034
+        ],
+        "gyz_edge_rms": [
+          4.997626066207886,
+          9.21020885705948
+        ],
+        "gyz_interior_rms": [
+          1.6851870559155941,
+          3.0670076765120022
+        ],
+        "gyz_rms": [
+          2.6664027787744997,
+          4.7797476224601265
+        ],
+        "gz_edge_rms": [
+          18.327449083328247,
+          31.474617770314218
+        ],
+        "gz_interior_rms": [
+          19.497762268781663,
+          33.623053771257396
+        ],
+        "gz_rms": [
+          19.041335093975068,
+          33.197639292478556
+        ],
+        "gzz_edge_rms": [
+          6.762206298112869,
+          11.299551081657409
+        ],
+        "gzz_interior_rms": [
+          5.215008050203323,
+          9.333855628967285
+        ],
+        "gzz_rms": [
+          5.691108712553978,
+          9.723517592251302
+        ],
+        "holdout_rmse": [
+          78.29859201908111,
+          94.30455152988434
+        ],
+        "horizon_km_given_n_cover50": [
+          0.2107142889406532,
+          0.45892857760190964
+        ],
+        "horizon_km_given_n_cover80": [
+          0.5070535823702812,
+          0.8358035845682024
+        ],
+        "horizon_km_given_n_cover90": [
+          0.5620089435949922,
+          0.9017857313156128
+        ],
+        "horizon_km_given_n_cover95": [
+          0.5691815620288253,
+          0.9197916749864815
+        ],
+        "horizon_km_given_n_crps": [
+          0.3406363034620881,
+          0.6562563733197748
+        ],
+        "horizon_km_given_n_median_mae": [
+          0.5013980851508677,
+          0.8816795414313674
+        ],
+        "horizon_km_given_n_width50": [
+          0.6646667385473848,
+          0.9626319680362938
+        ],
+        "horizon_km_given_n_width80": [
+          1.2834083784371615,
+          1.7295457649976014
+        ],
+        "horizon_km_given_n_width90": [
+          1.4913261219859124,
+          2.0529322639107703
+        ],
+        "horizon_km_given_n_width95": [
+          1.581403711438179,
+          2.2372967332601545
+        ],
+        "io_s": [
+          0.025385455359355547,
+          0.027268579523661175
+        ],
+        "median_mae": [
+          65.0737195611,
+          82.77657556533813
+        ],
+        "parameter_sample_s": [
+          0.05205691613082308,
+          0.052747710890253076
+        ],
+        "posterior_sd": [
+          94.80464551448821,
+          102.54609906673431
+        ],
+        "query_voxels": [
+          9917.546875,
+          10100.8875
+        ],
+        "rock_kg_m3_given_n_cover50": [
+          0.4057849792763591,
+          0.624274572730064
+        ],
+        "rock_kg_m3_given_n_cover80": [
+          0.6301711406558752,
+          0.8486049184575677
+        ],
+        "rock_kg_m3_given_n_cover90": [
+          0.6777901858091354,
+          0.8811756022274492
+        ],
+        "rock_kg_m3_given_n_cover95": [
+          0.6889881044626236,
+          0.899665181711316
+        ],
+        "rock_kg_m3_given_n_crps": [
+          49.41438872814179,
+          76.8866269111633
+        ],
+        "rock_kg_m3_given_n_median_mae": [
+          60.54216203689575,
+          101.8931249141693
+        ],
+        "rock_kg_m3_given_n_width50": [
+          117.52000863552094,
+          151.98666627407073
+        ],
+        "rock_kg_m3_given_n_width80": [
+          206.4339466571808,
+          256.0134569644928
+        ],
+        "rock_kg_m3_given_n_width90": [
+          239.16299557685852,
+          297.2102851867676
+        ],
+        "rock_kg_m3_given_n_width95": [
+          256.5594916343689,
+          319.6245461463928
+        ],
+        "same_count_draws": [
+          5.0,
+          9.815624999999997
+        ],
+        "sample_render_and_export_s": [
+          0.06954604924540035,
+          0.07055008228926454
+        ],
+        "scoring_s": [
+          0.02537522514758166,
+          0.025682426881394348
+        ],
+        "seam_case": [
+          0.0,
+          0.375
+        ],
+        "slope_alpha_cover50": [
+          0.375,
+          0.875
+        ],
+        "slope_alpha_cover80": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover90": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover95": [
+          0.4375,
+          0.9375
+        ],
+        "total_s": [
+          0.1860711769142654,
+          0.18763437111629172
+        ],
+        "unknown_rmse": [
+          83.65425529479981,
+          101.00394926071166
+        ],
+        "whitened_rms": [
+          383.1539626121521,
+          666.8002019882202
+        ],
+        "width50": [
+          121.91730127334594,
+          128.0683470249176
+        ],
+        "width80": [
+          224.22372045516968,
+          237.44318342208862
+        ],
+        "width90": [
+          285.32921476364135,
+          308.01938409805297
+        ],
+        "width95": [
+          339.97750129699705,
+          374.2029839515686
+        ]
+      },
+      "count": {
+        "absolute_rmse": 8,
+        "angle_mae_deg": 8,
+        "anomaly_rmse": 8,
+        "background_rmse": 8,
+        "contrast_rmse": 8,
+        "count_brier": 8,
+        "count_correct": 8,
+        "count_p_true": 8,
+        "cover50": 8,
+        "cover80": 8,
+        "cover90": 8,
+        "cover95": 8,
+        "crps": 8,
+        "deep_anomaly_relative": 8,
+        "draws": 8,
+        "encode_s": 8,
+        "gxz_edge_rms": 8,
+        "gxz_interior_rms": 8,
+        "gxz_rms": 8,
+        "gyz_edge_rms": 8,
+        "gyz_interior_rms": 8,
+        "gyz_rms": 8,
+        "gz_edge_rms": 8,
+        "gz_interior_rms": 8,
+        "gz_rms": 8,
+        "gzz_edge_rms": 8,
+        "gzz_interior_rms": 8,
+        "gzz_rms": 8,
+        "holdout_rmse": 8,
+        "horizon_km_given_n_cover50": 8,
+        "horizon_km_given_n_cover80": 8,
+        "horizon_km_given_n_cover90": 8,
+        "horizon_km_given_n_cover95": 8,
+        "horizon_km_given_n_crps": 8,
+        "horizon_km_given_n_median_mae": 8,
+        "horizon_km_given_n_width50": 8,
+        "horizon_km_given_n_width80": 8,
+        "horizon_km_given_n_width90": 8,
+        "horizon_km_given_n_width95": 8,
+        "io_s": 8,
+        "median_mae": 8,
+        "parameter_sample_s": 8,
+        "posterior_sd": 8,
+        "query_voxels": 8,
+        "rock_kg_m3_given_n_cover50": 8,
+        "rock_kg_m3_given_n_cover80": 8,
+        "rock_kg_m3_given_n_cover90": 8,
+        "rock_kg_m3_given_n_cover95": 8,
+        "rock_kg_m3_given_n_crps": 8,
+        "rock_kg_m3_given_n_median_mae": 8,
+        "rock_kg_m3_given_n_width50": 8,
+        "rock_kg_m3_given_n_width80": 8,
+        "rock_kg_m3_given_n_width90": 8,
+        "rock_kg_m3_given_n_width95": 8,
+        "same_count_draws": 8,
+        "sample_render_and_export_s": 8,
+        "scoring_s": 8,
+        "seam_case": 8,
+        "slope_alpha_cover50": 8,
+        "slope_alpha_cover80": 8,
+        "slope_alpha_cover90": 8,
+        "slope_alpha_cover95": 8,
+        "total_s": 8,
+        "unknown_rmse": 8,
+        "whitened_rms": 8,
+        "width50": 8,
+        "width80": 8,
+        "width90": 8,
+        "width95": 8
+      },
+      "resources": {
+        "rss_peak_kib": 4366488,
+        "allocated_peak": 3167970304,
+        "reserved_peak": 3774873600,
+        "free_vram": 59686047744,
+        "total_vram": 68702699520,
+        "available": 101175197696,
+        "io": {
+          "rchar": 111410929281,
+          "wchar": 505653577,
+          "read_bytes": 10796589056,
+          "write_bytes": 0
+        }
+      }
+    },
+    {
+      "step": 833,
+      "validation_loss": 42.86476052525532,
+      "full": false,
+      "posterior": {
+        "absolute_rmse": 82.08753442764282,
+        "angle_mae_deg": 89.0852632522583,
+        "anomaly_rmse": 68.04749870300293,
+        "background_rmse": 42.467700481414795,
+        "contrast_rmse": 63.828529834747314,
+        "count_brier": 0.7507892027497292,
+        "count_correct": 0.25,
+        "count_p_true": 0.2499368768185377,
+        "cover50": 0.5072271935641766,
+        "cover80": 0.7741487547755241,
+        "cover90": 0.8922709748148918,
+        "cover95": 0.9309734627604485,
+        "crps": 50.17112731933594,
+        "deep_anomaly_relative": 0.8736296519637108,
+        "draws": 32.0,
+        "encode_s": 0.012682086322456598,
+        "gxz_edge_rms": 7.608937352895737,
+        "gxz_interior_rms": 2.7610442638397217,
+        "gxz_rms": 4.147551849484444,
+        "gyz_edge_rms": 7.358834832906723,
+        "gyz_interior_rms": 2.485940560698509,
+        "gyz_rms": 3.9119625091552734,
+        "gz_edge_rms": 25.89621067047119,
+        "gz_interior_rms": 26.813400387763977,
+        "gz_rms": 26.6424742937088,
+        "gzz_edge_rms": 9.379294514656067,
+        "gzz_interior_rms": 7.576137900352478,
+        "gzz_rms": 7.952020198106766,
+        "holdout_rmse": 83.6188063621521,
+        "horizon_km_given_n_cover50": 0.34702381677925587,
+        "horizon_km_given_n_cover80": 0.6107143107801676,
+        "horizon_km_given_n_cover90": 0.6821428705006838,
+        "horizon_km_given_n_cover95": 0.6821428705006838,
+        "horizon_km_given_n_crps": 0.4870346635580063,
+        "horizon_km_given_n_median_mae": 0.6536730267107487,
+        "horizon_km_given_n_width50": 0.6958603784441948,
+        "horizon_km_given_n_width80": 1.2931315302848816,
+        "horizon_km_given_n_width90": 1.542914092540741,
+        "horizon_km_given_n_width95": 1.6692841053009033,
+        "io_s": 0.02805652399547398,
+        "median_mae": 71.7752594947815,
+        "parameter_sample_s": 0.052860536496154964,
+        "posterior_sd": 93.54126644134521,
+        "query_voxels": 10008.0,
+        "rock_kg_m3_given_n_cover50": 0.41964286752045155,
+        "rock_kg_m3_given_n_cover80": 0.7180059626698494,
+        "rock_kg_m3_given_n_cover90": 0.7849702537059784,
+        "rock_kg_m3_given_n_cover95": 0.8005952537059784,
+        "rock_kg_m3_given_n_crps": 62.72250318527222,
+        "rock_kg_m3_given_n_median_mae": 87.84597778320312,
+        "rock_kg_m3_given_n_width50": 133.44676208496094,
+        "rock_kg_m3_given_n_width80": 229.4228687286377,
+        "rock_kg_m3_given_n_width90": 267.9831142425537,
+        "rock_kg_m3_given_n_width95": 287.2893371582031,
+        "same_count_draws": 7.25,
+        "sample_render_and_export_s": 0.07136440312024206,
+        "scoring_s": 0.025129557005129755,
+        "seam_case": 0.125,
+        "slope_alpha_cover50": 0.5,
+        "slope_alpha_cover80": 0.6875,
+        "slope_alpha_cover90": 0.6875,
+        "slope_alpha_cover95": 0.75,
+        "total_s": 0.1900939478073269,
+        "unknown_rmse": 88.69309568405151,
+        "whitened_rms": 532.8490543365479,
+        "width50": 121.8723316192627,
+        "width80": 225.17379760742188,
+        "width90": 283.94623947143555,
+        "width95": 335.9844398498535
+      },
+      "case_count": 8,
+      "score": 42.87248955044043,
+      "best": 42.87248955044043,
+      "patience_used": 0,
+      "ci95_by_parent": {
+        "absolute_rmse": [
+          72.07881565093994,
+          90.38061640262603
+        ],
+        "angle_mae_deg": [
+          79.27112956047058,
+          98.91795573234558
+        ],
+        "anomaly_rmse": [
+          57.16424686908722,
+          80.24043231010437
+        ],
+        "background_rmse": [
+          32.863230884075165,
+          53.44444781541823
+        ],
+        "contrast_rmse": [
+          59.939432978630066,
+          67.89403607845306
+        ],
+        "count_brier": [
+          0.7310279335826635,
+          0.7691541701555252
+        ],
+        "count_correct": [
+          0.0,
+          0.625
+        ],
+        "count_p_true": [
+          0.2395343387965113,
+          0.2608760823495686
+        ],
+        "cover50": [
+          0.414937177952379,
+          0.5949566923081875
+        ],
+        "cover80": [
+          0.7009029721841216,
+          0.8448875462636352
+        ],
+        "cover90": [
+          0.845728631131351,
+          0.9342337487265467
+        ],
+        "cover95": [
+          0.8949581447988748,
+          0.9617192106321454
+        ],
+        "crps": [
+          44.97767980098725,
+          54.75112997293472
+        ],
+        "deep_anomaly_relative": [
+          0.8086870761588216,
+          0.9221572697162628
+        ],
+        "draws": [
+          32.0,
+          32.0
+        ],
+        "encode_s": [
+          0.012604496593121439,
+          0.012746507630799897
+        ],
+        "gxz_edge_rms": [
+          5.6228860527277,
+          9.575641307979822
+        ],
+        "gxz_interior_rms": [
+          1.9800517439842225,
+          3.5362140983343116
+        ],
+        "gxz_rms": [
+          2.8889876410365103,
+          5.3079195901751515
+        ],
+        "gyz_edge_rms": [
+          5.251503670960664,
+          9.551091314852238
+        ],
+        "gyz_interior_rms": [
+          1.8222554948180913,
+          3.1708970982581377
+        ],
+        "gyz_rms": [
+          2.890233452618122,
+          4.901786671578884
+        ],
+        "gz_edge_rms": [
+          19.261806154251097,
+          32.17372711896896
+        ],
+        "gz_interior_rms": [
+          20.34533856511116,
+          33.89348248839378
+        ],
+        "gz_rms": [
+          20.101937538385393,
+          33.553564071655266
+        ],
+        "gzz_edge_rms": [
+          7.056678168475628,
+          11.45039458721876
+        ],
+        "gzz_interior_rms": [
+          5.485588516294956,
+          9.585785798728464
+        ],
+        "gzz_rms": [
+          5.946974924206733,
+          9.977537152916192
+        ],
+        "holdout_rmse": [
+          74.75951055288314,
+          91.771919298172
+        ],
+        "horizon_km_given_n_cover50": [
+          0.24075893480330707,
+          0.4738392957020551
+        ],
+        "horizon_km_given_n_cover80": [
+          0.45263394149951636,
+          0.7402232579886913
+        ],
+        "horizon_km_given_n_cover90": [
+          0.49718750682659446,
+          0.8483035845216362
+        ],
+        "horizon_km_given_n_cover95": [
+          0.5071428697556257,
+          0.8608035866171121
+        ],
+        "horizon_km_given_n_crps": [
+          0.3335380337201059,
+          0.6783343194052575
+        ],
+        "horizon_km_given_n_median_mae": [
+          0.50125766498968,
+          0.874194896314293
+        ],
+        "horizon_km_given_n_width50": [
+          0.5536655580624938,
+          0.8556841146200895
+        ],
+        "horizon_km_given_n_width80": [
+          1.088168427348137,
+          1.5344026692211628
+        ],
+        "horizon_km_given_n_width90": [
+          1.2519522953778506,
+          1.8544459868222474
+        ],
+        "horizon_km_given_n_width95": [
+          1.3427760101854802,
+          2.0075980037450787
+        ],
+        "io_s": [
+          0.026644165063044057,
+          0.029505270725348965
+        ],
+        "median_mae": [
+          63.40373250246048,
+          79.65703912973404
+        ],
+        "parameter_sample_s": [
+          0.05212326218315866,
+          0.054172551244846545
+        ],
+        "posterior_sd": [
+          90.45975494384766,
+          96.43285222053528
+        ],
+        "query_voxels": [
+          9917.546875,
+          10100.8875
+        ],
+        "rock_kg_m3_given_n_cover50": [
+          0.2957403317093849,
+          0.5617931714747101
+        ],
+        "rock_kg_m3_given_n_cover80": [
+          0.6201451042667031,
+          0.8203683150932193
+        ],
+        "rock_kg_m3_given_n_cover90": [
+          0.6752046301960946,
+          0.8787202537059784
+        ],
+        "rock_kg_m3_given_n_cover95": [
+          0.6912202537059784,
+          0.9148251608014106
+        ],
+        "rock_kg_m3_given_n_crps": [
+          51.7224440574646,
+          77.52558143138884
+        ],
+        "rock_kg_m3_given_n_median_mae": [
+          68.96707618236542,
+          107.95888047218322
+        ],
+        "rock_kg_m3_given_n_width50": [
+          116.64502470493316,
+          148.60037758350373
+        ],
+        "rock_kg_m3_given_n_width80": [
+          204.1489812374115,
+          249.58908567428588
+        ],
+        "rock_kg_m3_given_n_width90": [
+          242.1080897808075,
+          290.01707525253295
+        ],
+        "rock_kg_m3_given_n_width95": [
+          258.9882539749145,
+          314.096897315979
+        ],
+        "same_count_draws": [
+          5.309375,
+          9.565624999999997
+        ],
+        "sample_render_and_export_s": [
+          0.06957278377376497,
+          0.07475571105314885
+        ],
+        "scoring_s": [
+          0.024472656316356735,
+          0.02589935887081083
+        ],
+        "seam_case": [
+          0.0,
+          0.375
+        ],
+        "slope_alpha_cover50": [
+          0.3125,
+          0.625
+        ],
+        "slope_alpha_cover80": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover90": [
+          0.4375,
+          0.9375
+        ],
+        "slope_alpha_cover95": [
+          0.4375,
+          0.9375
+        ],
+        "total_s": [
+          0.186933542022598,
+          0.19358167853497435
+        ],
+        "unknown_rmse": [
+          80.05091907978058,
+          97.6211838722229
+        ],
+        "whitened_rms": [
+          401.6692029953003,
+          681.4358416557312
+        ],
+        "width50": [
+          118.47988095283509,
+          125.24878075122834
+        ],
+        "width80": [
+          219.55519185066223,
+          231.34257769584656
+        ],
+        "width90": [
+          275.06011257171633,
+          293.63458013534546
+        ],
+        "width95": [
+          323.1366271972656,
+          347.31159563064574
+        ]
+      },
+      "count": {
+        "absolute_rmse": 8,
+        "angle_mae_deg": 8,
+        "anomaly_rmse": 8,
+        "background_rmse": 8,
+        "contrast_rmse": 8,
+        "count_brier": 8,
+        "count_correct": 8,
+        "count_p_true": 8,
+        "cover50": 8,
+        "cover80": 8,
+        "cover90": 8,
+        "cover95": 8,
+        "crps": 8,
+        "deep_anomaly_relative": 8,
+        "draws": 8,
+        "encode_s": 8,
+        "gxz_edge_rms": 8,
+        "gxz_interior_rms": 8,
+        "gxz_rms": 8,
+        "gyz_edge_rms": 8,
+        "gyz_interior_rms": 8,
+        "gyz_rms": 8,
+        "gz_edge_rms": 8,
+        "gz_interior_rms": 8,
+        "gz_rms": 8,
+        "gzz_edge_rms": 8,
+        "gzz_interior_rms": 8,
+        "gzz_rms": 8,
+        "holdout_rmse": 8,
+        "horizon_km_given_n_cover50": 8,
+        "horizon_km_given_n_cover80": 8,
+        "horizon_km_given_n_cover90": 8,
+        "horizon_km_given_n_cover95": 8,
+        "horizon_km_given_n_crps": 8,
+        "horizon_km_given_n_median_mae": 8,
+        "horizon_km_given_n_width50": 8,
+        "horizon_km_given_n_width80": 8,
+        "horizon_km_given_n_width90": 8,
+        "horizon_km_given_n_width95": 8,
+        "io_s": 8,
+        "median_mae": 8,
+        "parameter_sample_s": 8,
+        "posterior_sd": 8,
+        "query_voxels": 8,
+        "rock_kg_m3_given_n_cover50": 8,
+        "rock_kg_m3_given_n_cover80": 8,
+        "rock_kg_m3_given_n_cover90": 8,
+        "rock_kg_m3_given_n_cover95": 8,
+        "rock_kg_m3_given_n_crps": 8,
+        "rock_kg_m3_given_n_median_mae": 8,
+        "rock_kg_m3_given_n_width50": 8,
+        "rock_kg_m3_given_n_width80": 8,
+        "rock_kg_m3_given_n_width90": 8,
+        "rock_kg_m3_given_n_width95": 8,
+        "same_count_draws": 8,
+        "sample_render_and_export_s": 8,
+        "scoring_s": 8,
+        "seam_case": 8,
+        "slope_alpha_cover50": 8,
+        "slope_alpha_cover80": 8,
+        "slope_alpha_cover90": 8,
+        "slope_alpha_cover95": 8,
+        "total_s": 8,
+        "unknown_rmse": 8,
+        "whitened_rms": 8,
+        "width50": 8,
+        "width80": 8,
+        "width90": 8,
+        "width95": 8
+      },
+      "resources": {
+        "rss_peak_kib": 4366488,
+        "allocated_peak": 3167970304,
+        "reserved_peak": 3774873600,
+        "free_vram": 59686047744,
+        "total_vram": 68702699520,
+        "available": 101127327744,
+        "io": {
+          "rchar": 148207169308,
+          "wchar": 650139144,
+          "read_bytes": 10796654592,
+          "write_bytes": 0
+        }
+      }
+    },
+    {
+      "step": 1041,
+      "validation_loss": 43.07670832254801,
+      "full": true,
+      "posterior": {
+        "absolute_rmse": 83.0724466622594,
+        "angle_mae_deg": 91.85653842788145,
+        "anomaly_rmse": 69.2806293073907,
+        "background_rmse": 43.41671454188335,
+        "contrast_rmse": 63.33610424363469,
+        "count_brier": 0.7563767031014684,
+        "count_correct": 0.2289156626506024,
+        "count_p_true": 0.24780892069081226,
+        "cover50": 0.4658873223037605,
+        "cover80": 0.7406898183994982,
+        "cover90": 0.8446802396372141,
+        "cover95": 0.8951647841786764,
+        "crps": 50.79573895557817,
+        "deep_anomaly_relative": 0.8731797998210034,
+        "draws": 32.0,
+        "encode_s": 0.013457349658640752,
+        "gxz_edge_rms": 8.113030893256866,
+        "gxz_interior_rms": 2.8920610468071626,
+        "gxz_rms": 4.401193602975592,
+        "gyz_edge_rms": 8.318226797034942,
+        "gyz_interior_rms": 2.8817657454904304,
+        "gyz_rms": 4.465129866657487,
+        "gz_edge_rms": 27.61367042955146,
+        "gz_interior_rms": 28.637898904731475,
+        "gz_rms": 28.4483198487615,
+        "gzz_edge_rms": 10.378296139728592,
+        "gzz_interior_rms": 8.186250836016184,
+        "gzz_rms": 8.650240630988614,
+        "holdout_rmse": 83.88317802153438,
+        "horizon_km_given_n_cover50": 0.3476477417960224,
+        "horizon_km_given_n_cover80": 0.5978772338614406,
+        "horizon_km_given_n_cover90": 0.6656913475458881,
+        "horizon_km_given_n_cover95": 0.6850545137043459,
+        "horizon_km_given_n_crps": 0.505337210843362,
+        "horizon_km_given_n_median_mae": 0.689316979553326,
+        "horizon_km_given_n_width50": 0.7903563868568604,
+        "horizon_km_given_n_width80": 1.4082268103059516,
+        "horizon_km_given_n_width90": 1.6840934968856445,
+        "horizon_km_given_n_width95": 1.8235948380217495,
+        "io_s": 0.028941501762314015,
+        "median_mae": 72.16306856454136,
+        "parameter_sample_s": 0.05321732498929802,
+        "posterior_sd": 87.20633761854057,
+        "query_voxels": 10001.710843373494,
+        "rock_kg_m3_given_n_cover50": 0.35011475362691535,
+        "rock_kg_m3_given_n_cover80": 0.5908204370952514,
+        "rock_kg_m3_given_n_cover90": 0.6544320238641945,
+        "rock_kg_m3_given_n_cover95": 0.6751434411629137,
+        "rock_kg_m3_given_n_crps": 64.80190493112588,
+        "rock_kg_m3_given_n_median_mae": 87.41663847773908,
+        "rock_kg_m3_given_n_width50": 111.85865609042615,
+        "rock_kg_m3_given_n_width80": 192.35664294139448,
+        "rock_kg_m3_given_n_width90": 228.266430774367,
+        "rock_kg_m3_given_n_width95": 246.47058427190206,
+        "same_count_draws": 7.481927710843373,
+        "sample_render_and_export_s": 0.0711039546316108,
+        "scoring_s": 0.026996385081704842,
+        "seam_case": 0.10843373493975904,
+        "slope_alpha_cover50": 0.4397590361445783,
+        "slope_alpha_cover80": 0.7469879518072289,
+        "slope_alpha_cover90": 0.7891566265060241,
+        "slope_alpha_cover95": 0.8493975903614458,
+        "total_s": 0.1937174402311983,
+        "unknown_rmse": 89.84569756381482,
+        "whitened_rms": 568.9667444803629,
+        "width50": 116.65688259630318,
+        "width80": 213.45699484951524,
+        "width90": 267.05428599162275,
+        "width95": 311.21638617458115
+      },
+      "case_count": 83,
+      "score": 43.13202808291079,
+      "best": 42.87248955044043,
+      "patience_used": 1,
+      "ci95_by_parent": {
+        "absolute_rmse": [
+          79.67377279005855,
+          86.28991931547601
+        ],
+        "angle_mae_deg": [
+          89.98888463399497,
+          93.7258519965482
+        ],
+        "anomaly_rmse": [
+          66.33922433163747,
+          72.69490062759583
+        ],
+        "background_rmse": [
+          40.52025532377772,
+          46.57057650807392
+        ],
+        "contrast_rmse": [
+          61.078248700750876,
+          65.50204452491668
+        ],
+        "count_brier": [
+          0.7463507805244032,
+          0.7658972081470202
+        ],
+        "count_correct": [
+          0.13253012048192772,
+          0.3253012048192771
+        ],
+        "count_p_true": [
+          0.24315829128924624,
+          0.25277614011821975
+        ],
+        "cover50": [
+          0.4392894969333008,
+          0.4922590345952166
+        ],
+        "cover80": [
+          0.7113975612693523,
+          0.7661092450101691
+        ],
+        "cover90": [
+          0.8204118981059775,
+          0.8660762110388422
+        ],
+        "cover95": [
+          0.8775894319616169,
+          0.913055102042405
+        ],
+        "crps": [
+          49.029757269893786,
+          52.98328744244863
+        ],
+        "deep_anomaly_relative": [
+          0.8402981464941818,
+          0.9109529087701476
+        ],
+        "draws": [
+          32.0,
+          32.0
+        ],
+        "encode_s": [
+          0.013018629060081959,
+          0.014141941671428012
+        ],
+        "gxz_edge_rms": [
+          7.444055942095906,
+          8.722566120093127
+        ],
+        "gxz_interior_rms": [
+          2.6740151522748445,
+          3.1149698759776996
+        ],
+        "gxz_rms": [
+          4.095281965474049,
+          4.776135561983269
+        ],
+        "gyz_edge_rms": [
+          7.578456962252238,
+          9.055718447932277
+        ],
+        "gyz_interior_rms": [
+          2.6494807881942717,
+          3.122511893636491
+        ],
+        "gyz_rms": [
+          4.064360450046608,
+          4.901692464265479
+        ],
+        "gz_edge_rms": [
+          25.65582521306463,
+          29.747471450323083
+        ],
+        "gz_interior_rms": [
+          26.472298983780735,
+          30.636909666406105
+        ],
+        "gz_rms": [
+          26.56373475517135,
+          30.667137966098554
+        ],
+        "gzz_edge_rms": [
+          9.559507511897259,
+          11.194525338655495
+        ],
+        "gzz_interior_rms": [
+          7.592749578335199,
+          8.771503797424845
+        ],
+        "gzz_rms": [
+          8.053340653769942,
+          9.286488164907478
+        ],
+        "holdout_rmse": [
+          80.84073380389846,
+          87.05770170947154
+        ],
+        "horizon_km_given_n_cover50": [
+          0.29603629487465666,
+          0.4000616841646562
+        ],
+        "horizon_km_given_n_cover80": [
+          0.5345639805881733,
+          0.6544506722455283
+        ],
+        "horizon_km_given_n_cover90": [
+          0.5993646110666085,
+          0.7346980895173837
+        ],
+        "horizon_km_given_n_cover95": [
+          0.6129582701004054,
+          0.7505271193313311
+        ],
+        "horizon_km_given_n_crps": [
+          0.4510030282459345,
+          0.5667822565075503
+        ],
+        "horizon_km_given_n_median_mae": [
+          0.6067482710782304,
+          0.7635316987667815
+        ],
+        "horizon_km_given_n_width50": [
+          0.7409033119409199,
+          0.8355708724942552
+        ],
+        "horizon_km_given_n_width80": [
+          1.3368366416139774,
+          1.4729488972798888
+        ],
+        "horizon_km_given_n_width90": [
+          1.5995068265372012,
+          1.7606718298182429
+        ],
+        "horizon_km_given_n_width95": [
+          1.7238532636718578,
+          1.9216011583984616
+        ],
+        "io_s": [
+          0.02838109982514148,
+          0.029455104904776687
+        ],
+        "median_mae": [
+          69.3764904493309,
+          75.25554277351104
+        ],
+        "parameter_sample_s": [
+          0.05265828497477819,
+          0.053899509736886585
+        ],
+        "posterior_sd": [
+          86.02422652876521,
+          88.45633540555656
+        ],
+        "query_voxels": [
+          9976.909337349398,
+          10030.922590361446
+        ],
+        "rock_kg_m3_given_n_cover50": [
+          0.3038514848484333,
+          0.39220597743539204
+        ],
+        "rock_kg_m3_given_n_cover80": [
+          0.5389404150376838,
+          0.6398454660392668
+        ],
+        "rock_kg_m3_given_n_cover90": [
+          0.6085316371756146,
+          0.6985273332032095
+        ],
+        "rock_kg_m3_given_n_cover95": [
+          0.6259384065642055,
+          0.7245256106537509
+        ],
+        "rock_kg_m3_given_n_crps": [
+          61.02152415126203,
+          69.57964741235756
+        ],
+        "rock_kg_m3_given_n_median_mae": [
+          81.5616370890514,
+          93.75135832177587
+        ],
+        "rock_kg_m3_given_n_width50": [
+          107.46962913145501,
+          116.05523855600012
+        ],
+        "rock_kg_m3_given_n_width80": [
+          184.9935828381274,
+          200.78843649439065
+        ],
+        "rock_kg_m3_given_n_width90": [
+          217.77816124881608,
+          237.39554014091033
+        ],
+        "rock_kg_m3_given_n_width95": [
+          236.4234258605773,
+          257.22444121349287
+        ],
+        "same_count_draws": [
+          6.951807228915663,
+          8.030421686746989
+        ],
+        "sample_render_and_export_s": [
+          0.07050569139824933,
+          0.07190792469773442
+        ],
+        "scoring_s": [
+          0.026545193501894014,
+          0.027514947563162948
+        ],
+        "seam_case": [
+          0.04186746987951809,
+          0.18072289156626506
+        ],
+        "slope_alpha_cover50": [
+          0.3614457831325301,
+          0.5120481927710844
+        ],
+        "slope_alpha_cover80": [
+          0.6807228915662651,
+          0.8192771084337349
+        ],
+        "slope_alpha_cover90": [
+          0.7228915662650602,
+          0.8493975903614458
+        ],
+        "slope_alpha_cover95": [
+          0.7951807228915663,
+          0.9036144578313253
+        ],
+        "total_s": [
+          0.19226137005348118,
+          0.19541274665950248
+        ],
+        "unknown_rmse": [
+          86.2967066615461,
+          93.26364518016219
+        ],
+        "whitened_rms": [
+          523.6013152340809,
+          613.8131246359951
+        ],
+        "width50": [
+          115.2596954529544,
+          117.75442169832897
+        ],
+        "width80": [
+          211.70828108270484,
+          215.22916430277996
+        ],
+        "width90": [
+          264.21175866184467,
+          269.61236438981024
+        ],
+        "width95": [
+          307.3594627839973,
+          315.4740552143878
+        ]
+      },
+      "count": {
+        "absolute_rmse": 83,
+        "angle_mae_deg": 83,
+        "anomaly_rmse": 83,
+        "background_rmse": 83,
+        "contrast_rmse": 83,
+        "count_brier": 83,
+        "count_correct": 83,
+        "count_p_true": 83,
+        "cover50": 83,
+        "cover80": 83,
+        "cover90": 83,
+        "cover95": 83,
+        "crps": 83,
+        "deep_anomaly_relative": 83,
+        "draws": 83,
+        "encode_s": 83,
+        "gxz_edge_rms": 83,
+        "gxz_interior_rms": 83,
+        "gxz_rms": 83,
+        "gyz_edge_rms": 83,
+        "gyz_interior_rms": 83,
+        "gyz_rms": 83,
+        "gz_edge_rms": 83,
+        "gz_interior_rms": 83,
+        "gz_rms": 83,
+        "gzz_edge_rms": 83,
+        "gzz_interior_rms": 83,
+        "gzz_rms": 83,
+        "holdout_rmse": 83,
+        "horizon_km_given_n_cover50": 83,
+        "horizon_km_given_n_cover80": 83,
+        "horizon_km_given_n_cover90": 83,
+        "horizon_km_given_n_cover95": 83,
+        "horizon_km_given_n_crps": 83,
+        "horizon_km_given_n_median_mae": 83,
+        "horizon_km_given_n_width50": 83,
+        "horizon_km_given_n_width80": 83,
+        "horizon_km_given_n_width90": 83,
+        "horizon_km_given_n_width95": 83,
+        "io_s": 83,
+        "median_mae": 83,
+        "parameter_sample_s": 83,
+        "posterior_sd": 83,
+        "query_voxels": 83,
+        "rock_kg_m3_given_n_cover50": 83,
+        "rock_kg_m3_given_n_cover80": 83,
+        "rock_kg_m3_given_n_cover90": 83,
+        "rock_kg_m3_given_n_cover95": 83,
+        "rock_kg_m3_given_n_crps": 83,
+        "rock_kg_m3_given_n_median_mae": 83,
+        "rock_kg_m3_given_n_width50": 83,
+        "rock_kg_m3_given_n_width80": 83,
+        "rock_kg_m3_given_n_width90": 83,
+        "rock_kg_m3_given_n_width95": 83,
+        "same_count_draws": 83,
+        "sample_render_and_export_s": 83,
+        "scoring_s": 83,
+        "seam_case": 83,
+        "slope_alpha_cover50": 83,
+        "slope_alpha_cover80": 83,
+        "slope_alpha_cover90": 83,
+        "slope_alpha_cover95": 83,
+        "total_s": 83,
+        "unknown_rmse": 83,
+        "whitened_rms": 83,
+        "width50": 83,
+        "width80": 83,
+        "width90": 83,
+        "width95": 83
+      },
+      "resources": {
+        "rss_peak_kib": 4366488,
+        "allocated_peak": 3167970304,
+        "reserved_peak": 3774873600,
+        "free_vram": 59686047744,
+        "total_vram": 68702699520,
+        "available": 101247483904,
+        "io": {
+          "rchar": 186170099434,
+          "wchar": 866838349,
+          "read_bytes": 11152035840,
+          "write_bytes": 0
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "choices": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "n_train": [
+      161,
+      171,
+      175,
+      159
+    ],
+    "n_val": [
+      22,
+      24,
+      17,
+      20
+    ],
+    "majority_count": 6,
+    "majority_correct": 17,
+    "prior_count_brier": 0.7510729007527011,
+    "uniform_brier": 0.75
+  }
+}
