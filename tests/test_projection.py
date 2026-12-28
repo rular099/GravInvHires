@@ -219,3 +219,12 @@ def test_real_indexed_labels():
         err = ap.representation_error(rho, recovered)
         assert err["rho_rmse"] == pytest.approx(proj["metrics"]["rho_rmse"], abs=1e-3)
         assert np.isfinite(ap._pack(proj)[3])
+
+
+def test_blocked_staging(tmp_path):
+    # A staging error must stop at the manifest boundary, before workers read a sample.
+    (tmp_path / "index.csv").write_text("id,scenario,split\nD00001,1,train\n")
+    progress = tmp_path / "cache.json"
+    progress.write_text(json.dumps({"errors": ["unavailable"]}))
+    with pytest.raises(RuntimeError, match="verified staging"):
+        ap.build_labels(tmp_path, tmp_path / "labels.jsonl", cache_progress=progress)
