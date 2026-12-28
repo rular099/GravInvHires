@@ -21,3 +21,5 @@ SCOPE=s1 DATA_ROOT="$CACHE_ROOT" python -m gravity_bayes.data.audit
 ## 共享模块
 
 `bash scripts/test.sh tests/test_shared.py` 运行代数、伴随、梯度、权限及编码测试。先在独立 NumPy 2.4.6 环境执行 `PYTHONPATH=. python scripts/c3_cache.py`。训练环境仅加载已验证的 C3 缓存。禁止重写原环境或在不同 NumPy 版本下直接重算多站并列距离。
+
+场景 1 先在原生成环境执行 `python scripts/replay.py`，再在训练环境执行 `PYTHONPATH=. python scripts/real_gate.py`。后者要求完整场景 1 审计和 C3 缓存。P2 只针对原网格和 C3-code，精确井位不参与留出柱评分。
