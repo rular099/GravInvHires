@@ -1,0 +1,202 @@
+{
+  "index_sha256": "2b09d264f1e03b7c5d1d1a2846952810f20af1ccc844ee9414a96cee07facc5b",
+  "version": "single_stack_bspline_v1",
+  "target_kind": "projection",
+  "scope": "subset",
+  "count": 36,
+  "counts": {
+    "ok": 21,
+    "unsupported_topology": 15
+  },
+  "by_split": {
+    "train": {
+      "ok": 21,
+      "unsupported_topology": 15
+    }
+  },
+  "by_scenario": {
+    "5": {
+      "ok": 3
+    },
+    "12": {
+      "unsupported_topology": 3
+    },
+    "7": {
+      "ok": 3
+    },
+    "2": {
+      "ok": 3
+    },
+    "6": {
+      "ok": 3
+    },
+    "4": {
+      "unsupported_topology": 3
+    },
+    "8": {
+      "ok": 3
+    },
+    "9": {
+      "unsupported_topology": 3
+    },
+    "3": {
+      "unsupported_topology": 3
+    },
+    "10": {
+      "unsupported_topology": 3
+    },
+    "1": {
+      "ok": 3
+    },
+    "11": {
+      "ok": 3
+    }
+  },
+  "metrics_by_split": {
+    "train": {
+      "rho_rmse": {
+        "n": 21,
+        "median": 55.545651319867964
+      },
+      "contrast_rmse": {
+        "n": 21,
+        "median": 54.64315384319815
+      },
+      "contrast_rel": {
+        "n": 21,
+        "median": 0.26143289554242627
+      },
+      "deep_rel": {
+        "n": 21,
+        "median": 0.6249066943133942
+      },
+      "constant_rmse": {
+        "n": 21,
+        "median": 59.406223451956045
+      },
+      "visible_density_contacts": {
+        "n": 21,
+        "median": 6.0
+      },
+      "probe32_rmse": {
+        "n": 21,
+        "median": 59.541803671166804
+      },
+      "field_rmse_gz_gxz_gyz_gzz": {
+        "n": 21,
+        "median": [
+          23.492999749399925,
+          6.2776499334980045,
+          5.10469190912361,
+          8.69785587616753
+        ]
+      },
+      "A0_rho_rmse": {
+        "n": 21,
+        "median": 55.353738557289454
+      },
+      "A0_contrast_rmse": {
+        "n": 21,
+        "median": 53.832937568555195
+      },
+      "A0_contrast_rel": {
+        "n": 21,
+        "median": 0.25531589524383164
+      },
+      "A0_deep_rel": {
+        "n": 21,
+        "median": 0.6171371658619417
+      },
+      "A0_well_rmse": {
+        "n": 21,
+        "median": 55.99286625317785
+      },
+      "A0_out_of_range_rock_fraction": {
+        "n": 21,
+        "median": 0.0
+      },
+      "A0_field_rmse_gz_gxz_gyz_gzz": {
+        "n": 21,
+        "median": [
+          23.096209490390915,
+          5.850407259159853,
+          5.006506618275072,
+          8.544784851945922
+        ]
+      },
+      "A1_rho_rmse": {
+        "n": 21,
+        "median": 51.489496761102394
+      },
+      "A1_contrast_rmse": {
+        "n": 21,
+        "median": 51.188752673768604
+      },
+      "A1_contrast_rel": {
+        "n": 21,
+        "median": 0.23766650073715825
+      },
+      "A1_deep_rel": {
+        "n": 21,
+        "median": 0.604406874081241
+      },
+      "A1_well_rmse": {
+        "n": 21,
+        "median": 50.527186177820845
+      },
+      "A1_out_of_range_rock_fraction": {
+        "n": 21,
+        "median": 0.0
+      },
+      "A1_field_rmse_gz_gxz_gyz_gzz": {
+        "n": 21,
+        "median": [
+          23.327212246682297,
+          5.930890054937304,
+          5.028698081476161,
+          8.579721830608047
+        ]
+      },
+      "A2_rho_rmse": {
+        "n": 21,
+        "median": 24.65602124998267
+      },
+      "A2_contrast_rmse": {
+        "n": 21,
+        "median": 24.474458805287902
+      },
+      "A2_contrast_rel": {
+        "n": 21,
+        "median": 0.12143657696579886
+      },
+      "A2_deep_rel": {
+        "n": 21,
+        "median": 0.3040800728312446
+      },
+      "A2_well_rmse": {
+        "n": 21,
+        "median": 25.65016899435026
+      },
+      "A2_out_of_range_rock_fraction": {
+        "n": 21,
+        "median": 0.0
+      },
+      "A2_field_rmse_gz_gxz_gyz_gzz": {
+        "n": 21,
+        "median": [
+          1.9586268605359596,
+          1.9284717818453863,
+          2.222950816207809,
+          3.193301644376465
+        ]
+      }
+    }
+  },
+  "failures": [],
+  "workers": 1,
+  "max_worker_rss_kib": 1831672,
+  "elapsed_s": 77.943,
+  "physics_checks": "first training rows per scenario, excludes input wells for probes",
+  "checks_per_scenario": 3,
+  "true_partition_diagnostic": true
+}

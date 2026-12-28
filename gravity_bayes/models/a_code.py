@@ -167,7 +167,17 @@ class ACode(nn.Module):
 
     @torch.no_grad()
     def sample(self, context, n_samples, seed):
-        h, c = context
+        return self._sample(context, n_samples, seed, None)
+
+    @torch.no_grad()
+    def sample_given_count(self, context, n_samples, seed, count):
+        """AC1 control only. AC2 always samples the count from gravity and allowed conditions."""
+        return self._sample(context, n_samples, seed, count)
+
+    def _sample(self, context, n_samples, seed, count):
+        h, _ = context
+        if n_samples < 1:
+            raise ValueError("empty posterior")
         b = len(h)
         h = h.repeat(n_samples, 1)
         g = torch.Generator(device=h.device).manual_seed(seed)
@@ -175,7 +185,16 @@ class ACode(nn.Module):
         def draw(scores):
             return torch.multinomial(scores.softmax(-1), 1, generator=g)[:, 0]
 
-        n = draw(self.count(h)) + 4
+        if count is None:
+            n = draw(self.count(h)) + 4
+        else:
+            if (
+                count.dtype != torch.long
+                or count.shape != (b,)
+                or not ((count >= 4) & (count <= 7)).all()
+            ):
+                raise ValueError("invalid conditional count")
+            n = count.to(h.device).repeat(n_samples)
         a = torch.zeros(len(h), 8, device=h.device, dtype=torch.long)
         for k in range(8):
             a[:, k] = torch.where(n >= k, draw(self._atoms(h, n, a)[:, k]), 0)

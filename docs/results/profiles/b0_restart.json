@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "route": "b0",
+  "scope": "s1",
+  "code_hash": "e4a37b39a32ace3b22205016b513b73711c0673fff203d77af863703ada6c500",
+  "config": {
+    "route": "b0",
+    "profile": "C2",
+    "target_kind": "absolute_density",
+    "microbatch": 8,
+    "effective_batch": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup": 2000,
+    "max_epochs": null,
+    "max_steps": 100000,
+    "every_epochs": null,
+    "every_steps": 2000,
+    "patience": 20,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "profile_samples": 2,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 20.0,
+      "well_bias": 10.0,
+      "subtract_mean": true
+    },
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "conditional FM",
+    "sampler_nfe": 32,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729,
+      2718,
+      3141
+    ],
+    "decoder": "Heun",
+    "extra_physics_loss_weight": 0.0
+  },
+  "next_loss_max": 0.0,
+  "weights_max": 3.725290298461914e-09,
+  "initial_seed": 1729,
+  "next_keys": [
+    "D00005",
+    "D00011",
+    "D00035",
+    "D00014",
+    "D00026",
+    "D00028",
+    "D00019",
+    "D00029"
+  ],
+  "pilot_metrics": null,
+  "elapsed_s": 16.264344328083098,
+  "resources": {
+    "rss_peak_kib": 4287048,
+    "allocated_peak": 27382272,
+    "reserved_peak": 5748293632,
+    "free_vram": 57917734912,
+    "total_vram": 68702699520,
+    "available": 98601824256,
+    "io": {
+      "rchar": 1505936505,
+      "wchar": 329800695,
+      "read_bytes": 61444096,
+      "write_bytes": 329850880
+    }
+  }
+}

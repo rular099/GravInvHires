@@ -167,7 +167,7 @@ def audit(root,generator,out,quick=False,scene1=False):
                 permissions=PROFILES,forbidden=FORBIDDEN, parent_id='original sample ID',
                 original_commit=None,original_version='content hashes (source snapshot)',
                 original_dependencies=summary['versions'], master_seed=summary['seed'],
-                environment={k:md.version(k) for k in ('numpy','scipy','torch','PyYAML') if __import__('importlib').util.find_spec('yaml' if k=='PyYAML' else k)},
+                environment={k:md.version(k) for k in ('numpy','scipy','torch','PyYAML') if importlib.util.find_spec('yaml' if k=='PyYAML' else k)},
                 python=platform.python_version(),checked_hashes='cache_check.py' if quick else 'direct',
                 rules=dict(density='float32 kg/m3 ZYX hard rock IDs, fractional water, station_logs forced',
                            observation='float32 C,Y,X gz mGal, gxz gyz gzz E, -100m, 1km voxels',

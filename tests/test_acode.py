@@ -1,7 +1,7 @@
 import torch
 import pytest
 import numpy as np
-from gravity_bayes.models.a_code import ACode, pack, transform, untransform, Parameters
+from gravity_bayes.models.a_code import ACode, pack, transform, untransform
 from gravity_bayes.data.conditions import Target
 
 

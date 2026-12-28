@@ -1,0 +1,547 @@
+{
+  "passed": true,
+  "elapsed_s": 163.33943287096918,
+  "peak_rss_kib": 341284,
+  "rows": [
+    {
+      "id": "D00011",
+      "scenario": 1,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00018",
+      "scenario": 1,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00026",
+      "scenario": 1,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00004",
+      "scenario": 2,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00021",
+      "scenario": 2,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00032",
+      "scenario": 2,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00009",
+      "scenario": 3,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00016",
+      "scenario": 3,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00028",
+      "scenario": 3,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00006",
+      "scenario": 4,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00022",
+      "scenario": 4,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00036",
+      "scenario": 4,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00001",
+      "scenario": 5,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00014",
+      "scenario": 5,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00029",
+      "scenario": 5,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00005",
+      "scenario": 6,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00013",
+      "scenario": 6,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00027",
+      "scenario": 6,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00003",
+      "scenario": 7,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00024",
+      "scenario": 7,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00031",
+      "scenario": 7,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00007",
+      "scenario": 8,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00017",
+      "scenario": 8,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00030",
+      "scenario": 8,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00008",
+      "scenario": 9,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00023",
+      "scenario": 9,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00034",
+      "scenario": 9,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00010",
+      "scenario": 10,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00015",
+      "scenario": 10,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00033",
+      "scenario": 10,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00012",
+      "scenario": 11,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00020",
+      "scenario": 11,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00025",
+      "scenario": 11,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00002",
+      "scenario": 12,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00019",
+      "scenario": 12,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    },
+    {
+      "id": "D00035",
+      "scenario": 12,
+      "rho_max": 0.0,
+      "fields_max": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit_mismatch": 0,
+      "blocks": 0,
+      "palette_max": 0.0,
+      "recipe_constraints_match": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+route: projection
+profile: C2
+target_kind: projection
+microbatch: 2
+effective_batch: 32
+lr: 0.0002
+weight_decay: 0.00001
+warmup: 1000
+max_steps: 80000
+max_epochs: 400
+every_epochs: null
+every_steps: 1000
+patience: 20

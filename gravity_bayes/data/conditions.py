@@ -123,7 +123,6 @@ def metadata(row):
 
 
 def observed(fields, noise, gen):
-    n = len(fields)
     valid = torch.zeros_like(fields, dtype=torch.bool)
     sig = torch.zeros_like(fields)
     if noise.mode == "conditions_only":

@@ -4,7 +4,7 @@ import torch
 import numpy as np
 from gravity_bayes.data.conditions import NoiseSpec, make_condition, permitted_arrays, Target
 from gravity_bayes.models.encoder import Encoder
-from gravity_bayes.physics.operator import GridSpec, GravityOperator, Survey, center
+from gravity_bayes.physics.operator import GridSpec, GravityOperator
 
 
 @pytest.mark.parametrize("dtype,tol", [(torch.double, 1e-9), (torch.float, 1e-4)])
@@ -109,7 +109,6 @@ def test_derived():
 
 
 def test_invalid_cache():
-    import tempfile
     from gravity_bayes.data.conditions import background_key
 
     x = {"v": np.array([10.0])}

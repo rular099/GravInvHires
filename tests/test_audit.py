@@ -1,4 +1,4 @@
-from gravity_bayes.data.audit import read_index,require,controls,one
+from gravity_bayes.data.audit import read_index,require,one
 import os,json
 from pathlib import Path
 import pytest

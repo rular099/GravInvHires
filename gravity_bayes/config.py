@@ -1,0 +1,108 @@
+"""Strict runtime configuration. Templates from the design brief are not runnable inputs."""
+
+from dataclasses import asdict, dataclass
+from pathlib import Path
+import yaml
+from .data.conditions import NoiseSpec
+
+
+@dataclass(frozen=True)
+class Config:
+    route: str
+    profile: str
+    target_kind: str
+    microbatch: int
+    effective_batch: int
+    lr: float
+    weight_decay: float
+    warmup: int
+    max_epochs: int | None
+    max_steps: int | None
+    every_epochs: int | None
+    every_steps: int | None
+    patience: int = 15
+    seed: int = 1729
+    mode: str = "gz_only"
+    noise_gz: float = 0.05
+    noise_gradient: float = 0.5
+    endpoint_sigma: float = 0.001
+    heun_steps: int = 16
+    ema: float = 0.999
+    clip: float = 1.0
+    precision: str = "float32"
+    posterior_samples: int = 32
+    posterior_every: int = 10000
+    checkpoint_every: int = 250
+    min_available_gib: float = 20
+    min_free_vram_gib: float = 10
+    min_free_disk_gib: float = 15
+
+    def __post_init__(self):
+        expected = {
+            "acode": ("C3-code", "generator_parameters"),
+            "b0": ("C2", "absolute_density"),
+            "projection": ("C2", "projection"),
+        }
+        if (self.profile, self.target_kind) != expected.get(self.route):
+            raise ValueError("denied condition or target policy")
+        if self.precision != "float32" or self.microbatch < 1 or self.effective_batch % self.microbatch:
+            raise ValueError("unsupported precision or batch configuration")
+        if (self.max_epochs or 0) + (self.max_steps or 0) <= 0 or bool(self.every_steps) == bool(
+            self.every_epochs
+        ):
+            raise ValueError("invalid training limits")
+        if any(
+            v <= 0
+            for v in (
+                self.effective_batch,
+                self.patience,
+                self.checkpoint_every,
+                self.posterior_every,
+                self.posterior_samples,
+                self.lr,
+                self.clip,
+                self.min_available_gib,
+                self.min_free_vram_gib,
+                self.min_free_disk_gib,
+            )
+        ):
+            raise ValueError("invalid resource or solver limits")
+        if self.mode not in ("conditions_only", "gz_only", "derived_from_noisy_gz", "independent_joint"):
+            raise ValueError("invalid gravity mode")
+        if self.heun_steps < 1 or not 0 <= self.endpoint_sigma < 1 or not 0 < self.ema < 1:
+            raise ValueError("solver or EMA")
+
+    def noise(self):
+        return NoiseSpec(
+            self.mode,
+            self.noise_gz,
+            self.noise_gradient,
+            *((0.0, 0.0) if self.profile == "C3-code" else (20.0, 10.0)),
+        )
+
+    def resolve(self):
+        return dict(
+            **asdict(self),
+            noise=asdict(self.noise()),
+            grid_zyx=[30, 200, 200],
+            spacing_xyz_m=[1000] * 3,
+            observation_z_m=-100,
+            physics="legacy_800_v1",
+            oracle=False,
+            loss="conditional FM" if self.route == "b0" else "active joint NLL",
+            sampler_nfe=2 * self.heun_steps if self.route == "b0" else None,
+            prior="existing_gempy_10000",
+            seafloor="supplied_generator_depth",
+            rho_normalization=[2500, 500],
+            training_seeds=[1729, 2718, 3141],
+            decoder={
+                "acode": "compact_analytic_s1",
+                "projection": "single_stack_bspline_v1",
+                "b0": "Heun",
+            }[self.route],
+            extra_physics_loss_weight=0.0,
+        )
+
+    @classmethod
+    def read(cls, path):
+        return cls(**yaml.safe_load(Path(path).read_text()))

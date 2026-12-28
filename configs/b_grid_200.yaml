@@ -1,0 +1,14 @@
+route: b0
+profile: C2
+target_kind: absolute_density
+microbatch: 8
+effective_batch: 8
+lr: 0.0001
+weight_decay: 0.0001
+warmup: 2000
+max_steps: 100000
+max_epochs: null
+every_epochs: null
+every_steps: 2000
+patience: 20
+heun_steps: 16
