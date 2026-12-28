@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eu
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 cfg=configs/acode_s1.yaml
 action="${1:---help}"
 if (( $# )); then shift; fi
