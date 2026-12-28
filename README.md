@@ -1,0 +1,19 @@
+# GravInvHires
+
+以既有 GemPy 10000 样本研究三维密度的条件后验。分支 exp/acode 对应场景 1 的未知层数与未知层位，exp/b-grid 对应 30×200×200 的条件流匹配，exp/a-general 对应从现有数据拟合的 A-projection。main 汇总共享基础及通过检查的集成代码。
+
+优先阅读 [项目进度和交接](PROJECT_PROGRESS.md)。不包含原数组、原私有生成器、环境凭据或模型权重。缺少原始数据时不得将单元测试当作项目实测。
+
+## 数据入口
+
+在 Linux 中设置 DATA_ROOT 指向含 index.csv、summary.json、station_split.json、density、fields、metadata 的原目录，GENERATOR_ROOT 指向含生成器源码及原始柱的目录。RUN_ROOT 存放记录和运行输出，CACHE_ROOT 使用空的本地高速缓存目录。脚本要求 Python 3.11。env 下的清单记录已检查环境，海光版 Torch 依赖对应 DTK 安装。生成和训练的 Python 环境独立。
+
+```bash
+python scripts/cache_check.py
+DATA_ROOT="$CACHE_ROOT" python -m gravity_bayes.data.audit
+SCOPE=s1 DATA_ROOT="$CACHE_ROOT" python -m gravity_bayes.data.audit
+```
+
+第一条按索引逐文件校验并缓存。第二条要求全部 10,000 例。第三条仅校验场景 1 的全部 833 例。各范围独立记录，禁止把子集通过标为全量通过。已有缓存按索引重新校验，原始数据不写入。原始代码没有可验证 git 版本，使用文件哈希标识。
+
+所有分支使用原有 8000/1000/1000 台站隔离划分，噪声复本继承母样本 ID。无额外封存集，原测试集部分样本曾用于探索分析，正式选模限于验证集。

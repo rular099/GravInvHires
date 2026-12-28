@@ -1,0 +1,148 @@
+{
+  "hashes": {
+    "generate.py": "962b670802d0d8b5821eb0cd7834ac990084e960b6cefbf439428af950dd0bda",
+    "geology.py": "3ff029e1892eafb380808e170a601b51e797b525c88f6ae38807831e64095b88",
+    "stations.py": "0603ef6c93dfca829dc53bc4fe05fdc0c0450d9915357c47fdbc28cc49c65e87",
+    "pick_nodes.py": "7f4ff61118ce4e8ce53015176ea6720fcaab918833d0db2099034804bf67fa63",
+    "native.py": "87997cd388e7e2b19785108b1903398e7f646507a1713c8ff039c866f9df0a54",
+    "evaluate.py": "867b500a537131039f7fb39bc7e3e6d5e45f09fd8487d20c2466f4c8b8c3b9b7",
+    "kernel.cpp": "be9e1ddef232073b38b02c346bd973c03ade67025f0d29481aeec0577f9cf838",
+    "gravity.py": "5c192e5ff78982115010de04db23052d05b0d03f1dcaf49c1766bc6b539ac3f6",
+    "fast_forward.py": "d7a1b40108a592d2cdf59b2d22b65240dea9affa99336544715a62df5de686e0",
+    "raw_traces.npz": "a8247cc3b9be5ebda73a615d50281a4747f276f2a96147522e5622777f0c45ac",
+    "choices.npz": "f47cb76da0ec1e21749410356fba4bf20c0ed94ec1968884ce2409e04760a134",
+    "index.csv": "2b09d264f1e03b7c5d1d1a2846952810f20af1ccc844ee9414a96cee07facc5b",
+    "summary.json": "52101beb8f781ee4878cfdc5ed1bb9c6702237899b09f21bb1950641e3ef555f",
+    "station_split.json": "e2a462b6fcecf819ff80ceaeb69b926b6f46b3468f3dc20b6a6f06935e9b0fec"
+  },
+  "counts": {
+    "1": 833
+  },
+  "scope": "s1",
+  "splits": {
+    "train": 666,
+    "val": 83,
+    "test": 84
+  },
+  "failures": [],
+  "training_rms": [
+    69.22366797114134,
+    26.01489172355731,
+    24.45239307084354,
+    39.227653548162145
+  ],
+  "atoms": {
+    "interior": 5309,
+    "upper_atom": 101
+  },
+  "additional_controls": {
+    "1": 4577
+  },
+  "metadata_dtypes": {
+    "station_id": "int64",
+    "station_ix": "int64",
+    "station_iy": "int64",
+    "station_x_m": "int64",
+    "station_y_m": "int64",
+    "station_logs": "float64",
+    "selected_station_id": "int64",
+    "selected_node": "int64",
+    "selected_depth_m": "int64",
+    "selected_density": "float32",
+    "selected_reason": "uint8",
+    "gempy_top_km": "float64",
+    "guide_local_km": "float64",
+    "tilt": "float64",
+    "water_bottom_km": "float32",
+    "top_probe_error": "float64",
+    "length_km": "float64",
+    "spread_km": "float64",
+    "background_kg_m3": "float64",
+    "reference_kg_m3": "float64",
+    "unit_id": "uint8",
+    "fault_block": "uint8",
+    "unit_names": "unicode",
+    "seed": "int64",
+    "split": "unicode",
+    "model_recipe": "unicode",
+    "field_names": "unicode",
+    "observation_z_m": "float64",
+    "model": "unicode"
+  },
+  "signatures": {
+    "1": {
+      "(12, 12, ('Series1', 'Series2', 'Series3', 'Series4', 'Basement'))": 178,
+      "(16, 16, ('Series1', 'Series2', 'Series3', 'Series4', 'Series5', 'Series6', 'Basement'))": 187,
+      "(18, 18, ('Series1', 'Series2', 'Series3', 'Series4', 'Series5', 'Series6', 'Series7', 'Basement'))": 170,
+      "(14, 14, ('Series1', 'Series2', 'Series3', 'Series4', 'Series5', 'Basement'))": 197,
+      "(12, 11, ('Series1', 'Series2', 'Series3', 'Series4', 'Basement'))": 19,
+      "(14, 13, ('Series1', 'Series2', 'Series3', 'Series4', 'Series5', 'Basement'))": 25,
+      "(16, 15, ('Series1', 'Series2', 'Series3', 'Series4', 'Series5', 'Series6', 'Basement'))": 32,
+      "(18, 17, ('Series1', 'Series2', 'Series3', 'Series4', 'Series5', 'Series6', 'Series7', 'Basement'))": 25
+    }
+  },
+  "permissions": {
+    "C0": [
+      "observation"
+    ],
+    "C1": [
+      "observation",
+      "external_seafloor"
+    ],
+    "C2": [
+      "observation",
+      "external_seafloor",
+      "soft_grid_logs"
+    ],
+    "C3-code": [
+      "observation",
+      "generator_seafloor",
+      "exact_grid_logs",
+      "selected_nodes",
+      "derived_M"
+    ]
+  },
+  "forbidden": [
+    "unit_id",
+    "reference_kg_m3",
+    "model_recipe",
+    "fault_block",
+    "background_kg_m3",
+    "depth_priors",
+    "anchor",
+    "station_id",
+    "seed",
+    "scenario",
+    "density",
+    "signature"
+  ],
+  "parent_id": "original sample ID",
+  "original_commit": null,
+  "original_version": "content hashes (source snapshot)",
+  "original_dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "gempy": "2026.2.0",
+    "gempy-engine": "2026.2.1"
+  },
+  "master_seed": 2026122401,
+  "environment": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.0",
+    "torch": "2.5.1+das.opt1.dtk25041",
+    "PyYAML": "6.0.3"
+  },
+  "python": "3.11.14",
+  "checked_hashes": "direct",
+  "rules": {
+    "density": "float32 kg/m3 ZYX hard rock IDs, fractional water, station_logs forced",
+    "observation": "float32 C,Y,X gz mGal, gxz gyz gzz E, -100m, 1km voxels",
+    "boundary": "layer demeaning then 800-period finite cell FFT, crop, channel demeaning",
+    "wells": "5 nearest aligned nodes, d2^-1.3, alpha in [.54,.81], d2 in km2 / 50",
+    "prior": "balanced scenarios, 5..20 stations, 10..50 nodes, p jitter +/-140 clipped 1890/3510",
+    "rejection": "80 tries: water mask, exposure, fault contact, topology and density range",
+    "rejected": 0
+  },
+  "elapsed_s": 38.058,
+  "peak_rss_kib": 82664
+}
