@@ -17,3 +17,7 @@ SCOPE=s1 DATA_ROOT="$CACHE_ROOT" python -m gravity_bayes.data.audit
 第一条按索引逐文件校验并缓存。第二条要求全部 10,000 例。第三条仅校验场景 1 的全部 833 例。各范围独立记录，禁止把子集通过标为全量通过。已有缓存按索引重新校验，原始数据不写入。原始代码没有可验证 git 版本，使用文件哈希标识。
 
 所有分支使用原有 8000/1000/1000 台站隔离划分，噪声复本继承母样本 ID。无额外封存集，原测试集部分样本曾用于探索分析，正式选模限于验证集。
+
+## 共享模块
+
+`bash scripts/test.sh tests/test_shared.py` 运行代数、伴随、梯度、权限及编码测试。先在独立 NumPy 2.4.6 环境执行 `PYTHONPATH=. python scripts/c3_cache.py`。训练环境仅加载已验证的 C3 缓存。禁止重写原环境或在不同 NumPy 版本下直接重算多站并列距离。
