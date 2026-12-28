@@ -620,7 +620,9 @@ class AProjection(nn.Module):
                 sm, um = _active(d)
                 x = self.scalar_flow.sample(hd, sm, rng).masked_fill(~sm, 0.0)
                 u = self.surface_flow.sample(torch.cat([hd, x], dim=1), um, rng)
-                rows.append([_unpack(*v) for v in zip(d.cpu().numpy(), x.cpu().numpy(), u.cpu().numpy())])
+                rows.append(
+                    [_unpack(*v) for v in zip(d.cpu().numpy(), x.cpu().numpy(), u.cpu().numpy())]
+                )
         return rows
 
     def iter_render(self, samples, context):
@@ -693,7 +695,16 @@ def _project_file(task):
     return record, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
 
 
-def build_labels(root, output, *, workers=1, limit=None, checks_per_scenario=3, true_partition=False):
+def build_labels(
+    root,
+    output,
+    *,
+    workers=1,
+    limit=None,
+    checks_per_scenario=3,
+    true_partition=False,
+    cache_progress=None,
+):
     """One manifest row per parent, with explicit exclusions and failed IDs."""
     import json
     import time
@@ -723,13 +734,50 @@ def build_labels(root, output, *, workers=1, limit=None, checks_per_scenario=3, 
         tasks.append((root, row, check, true_partition))
     if not tasks or len({r["id"] for _, r, _, _ in tasks}) != len(tasks):
         raise ValueError("empty or duplicate projection IDs")
+
+    def ready_tasks():
+        # Optional concurrent staging. cache_check publishes complete, hash-checked
+        # cohorts of 100. Each worker also verifies its input hashes independently.
+        if cache_progress is None:
+            yield from tasks
+            return
+        if limit is not None:
+            raise ValueError("cache staging requires the entire index")
+        index_hash = sha256((root / "index.csv").read_bytes()).hexdigest()
+        cached_order = sorted((t[1] for t in tasks), key=lambda row: row["scenario"] != "1")
+        stage = {r["id"]: i for i, r in enumerate(cached_order, 1)}
+        last_ready = 0
+        last_progress = time.monotonic()
+        for task in tasks:
+            required = stage[task[1]["id"]]
+            while required > last_ready:
+                info = json.loads(Path(cache_progress).read_text())
+                if (
+                    info["errors"]
+                    or info["index_sha256"] != index_hash
+                    or info["verified"] != info["rows"] * 3
+                ):
+                    raise RuntimeError("verified staging failed or index changed")
+                if last_ready < info["rows"]:
+                    last_ready = info["rows"]
+                    last_progress = time.monotonic()
+                if time.monotonic() - last_progress > 1200:
+                    raise TimeoutError("staging stopped making progress")
+                if required > last_ready:
+                    time.sleep(15)
+            yield task
+
     failures = []
     peak = 0
     with (
         output.open("x", encoding="utf-8") as out,
         get_context("spawn").Pool(workers) if workers > 1 else nullcontext(None) as pool,
     ):
-        stream = pool.imap(_project_file, tasks, chunksize=1) if pool else map(_project_file, tasks)
+        stream = (
+            pool.imap(_project_file, ready_tasks(), chunksize=1)
+            if pool
+            else map(_project_file, ready_tasks())
+        )
         for i, (obj, rss) in enumerate(stream, 1):
             peak = max(peak, rss)
             status = obj["status"]
@@ -783,6 +831,9 @@ if __name__ == "__main__":
     parser.add_argument("--output", required=True)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--limit", type=int)
+    parser.add_argument(
+        "--cache-progress", help="Optional audit/cache.json of the active verified cache job"
+    )
     parser.add_argument("--checks-per-scenario", type=int, default=3)
     parser.add_argument(
         "--true-partition", action="store_true", help="also evaluate A0/A1/A2 on known units"
