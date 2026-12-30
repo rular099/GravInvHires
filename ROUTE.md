@@ -1,9 +1,11 @@
-# B0 · 全体素条件流匹配
+# B0、B1、B2 单种子对照
 
-C2 软柱。全量验收通过后用 16 步 Heun，独立权重和 EMA。
+当前使用 `scripts/queue_matrix45.sh` 串行执行 [九组实验](docs/B_MATRIX.md)。B0-S 已完成，禁止用旧版三种子队列重启。各组使用相同软柱和海底条件。进度、资源和准入记录见[交接文档](PROJECT_PROGRESS.md)。
 
-本分支以 [b_grid_200.yaml](configs/b_grid_200.yaml) 为运行入口。与 main 共享物理算子、条件检查、评估和代码版本。运行前阅读 [项目进度](PROJECT_PROGRESS.md) 和 [说明](README.md)。从项目根目录运行以下脚本。
+## 单项入口
 
-    bash scripts/route.sh --help
+`scripts/route.sh` 默认使用 `configs/b_grid_200.yaml`，适用于复核 B0 空间域配置。其他实验按[配置表](docs/B_MATRIX.md)选择 YAML。B1、B2 正式训练需先通过分块或压缩审计、设备检查和断点比较。
 
-不带参数时只显示帮助。训练、恢复和采样需显式选择子命令。请先确认服务器队列状态，避免重复启动。
+```bash
+bash scripts/route.sh --help
+```
