@@ -33,6 +33,16 @@ def verification(store, runs):
         or profile["config"].get("gravity_input", "spatial") != cfg.gravity_input
     ):
         raise RuntimeError("profile the requested batch and solver first")
+    if cfg.route in ("b1", "b2"):
+        gate = read(runs / "profiles" / f"{cfg.experiment}_gate_cuda.json")
+        if not (
+            gate["passed"]
+            and gate["config"] == cfg.resolve()
+            and gate["split_hash"] == store.split_hash
+            and gate["code_hash"] == identity(store)["code_hash"]
+            and profile["config"] == cfg.resolve()
+        ):
+            raise RuntimeError("architecture and profile checks required for this grid and code")
     if audit["failures"] or read(store.out / "missing.json"):
         raise RuntimeError("P0 failure")
     if cfg.route == "acode":
@@ -169,6 +179,13 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
         if (
             not restart["passed"]
             or restart["scope"] != store.audit["scope"]
+            or (
+                cfg.route in ("b1", "b2")
+                and (
+                    restart["code_hash"] != identity(store)["code_hash"]
+                    or restart["config"] != cfg.resolve()
+                )
+            )
             or restart["config"].get("spectrum", False) != cfg.spectrum
             or restart["config"].get("gravity_input", "spatial") != cfg.gravity_input
             or restart["config"]["effective_batch"] != cfg.effective_batch

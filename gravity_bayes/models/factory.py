@@ -20,4 +20,12 @@ def build(cfg, scales):
         from .b_grid import B0
 
         return B0(enc, sigma_end=cfg.endpoint_sigma)
+    if cfg.route == "b1":
+        from .b_tiled import B1
+
+        return B1(enc, sigma_end=cfg.endpoint_sigma)
+    if cfg.route == "b2":
+        from .b_latent import B2
+
+        return B2(enc, sigma_end=cfg.endpoint_sigma)
     raise ValueError(cfg.route)

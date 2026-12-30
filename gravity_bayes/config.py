@@ -123,7 +123,34 @@ class Config:
             observation_z_m=-100,
             physics="legacy_800_v1",
             oracle=False,
-            loss="conditional FM" if self.grid else "active joint NLL",
+            loss="latent FM + 0.1 * mean conditional Laplace detail NLL"
+            if self.route == "b2"
+            else "conditional FM"
+            if self.grid
+            else "active joint NLL",
+            architecture={
+                "b1": dict(
+                    global_yx=[128, 128],
+                    modes=[16, 16],
+                    width=64,
+                    blocks=4,
+                    global_pad=26,
+                    local_width=48,
+                    dilations=[1, 2, 4, 1, 2, 4],
+                    core=128,
+                    halo=32,
+                    tile_policy="all core pixels once",
+                ),
+                "b2": dict(
+                    latent_zyx=[30, 100, 100],
+                    codec="mean_normalized_haar_2x2",
+                    details="conditional_factorized_laplace",
+                    minimum_scale_kg_m3=0.5,
+                    detail_nll_weight=0.1,
+                    detail_seed_offset=2000003,
+                ),
+            }.get(self.route),
+            posterior_draw_batch=8 if self.route in ("b1", "b2") else 1,
             sampler_nfe=2 * self.heun_steps if self.grid else None,
             prior="existing_gempy_10000",
             seafloor="supplied_generator_depth",
