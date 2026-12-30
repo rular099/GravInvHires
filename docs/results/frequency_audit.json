@@ -1,0 +1,308 @@
+{
+  "n": 8000,
+  "split": "train",
+  "fields": [
+    "gz",
+    "gxz",
+    "gyz",
+    "gzz"
+  ],
+  "grid_yx": [
+    200,
+    200
+  ],
+  "dx_dy_m": [
+    1000,
+    1000
+  ],
+  "index_hash": "2b09d264f1e03b7c5d1d1a2846952810f20af1ccc844ee9414a96cee07facc5b",
+  "sigma_gz_mgal": 0.05,
+  "wavelength_km": [
+    ">=64",
+    "16 to <64",
+    "4 to <16",
+    "<4"
+  ],
+  "power": "sum of squared clean gz coefficients over all train cases, Hermitian weights",
+  "power_fraction": {
+    "raw": [
+      0.8857488160109006,
+      0.10453309634909158,
+      0.00811068203480193,
+      0.0016074056052059168
+    ],
+    "cosine_taper_20_cells": [
+      0.9119430166438367,
+      0.08785925843996416,
+      0.00019768867654193416,
+      3.623965716476184e-08
+    ]
+  },
+  "noise_simulation": "observed(), seed 1729 in index order, 16 train cases per batch",
+  "tapered_signal_to_noise_power": [
+    2555933244.2573442,
+    14970843.584945211,
+    2105.8248558066175,
+    0.0883248200697883
+  ],
+  "paired": 36,
+  "max_clean_fft_rel": 2.6348685577986443e-08,
+  "max_noisy_roundtrip_rel": 2.6740644898382016e-07,
+  "mean_noise_rms_mgal": 0.050026749482964566,
+  "elapsed_s": 65.65637313574553,
+  "peak_rss_kib": 1369040,
+  "rows": [
+    {
+      "id": "D00001",
+      "scene": 5,
+      "relative_clean_fft_error": 2.5491099621793673e-08,
+      "measured_roundtrip_rel": 2.038590594111156e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.050061347716514645
+    },
+    {
+      "id": "D00002",
+      "scene": 12,
+      "relative_clean_fft_error": 2.5367107347665327e-08,
+      "measured_roundtrip_rel": 2.3469593202207761e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.0499238205976533
+    },
+    {
+      "id": "D00003",
+      "scene": 7,
+      "relative_clean_fft_error": 2.495379671897808e-08,
+      "measured_roundtrip_rel": 2.1268819239139702e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05038715975897839
+    },
+    {
+      "id": "D00004",
+      "scene": 2,
+      "relative_clean_fft_error": 2.604538000744581e-08,
+      "measured_roundtrip_rel": 2.0993681459913205e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04971818112490636
+    },
+    {
+      "id": "D00005",
+      "scene": 6,
+      "relative_clean_fft_error": 2.54108133001423e-08,
+      "measured_roundtrip_rel": 2.2655157749795762e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04997932436912568
+    },
+    {
+      "id": "D00006",
+      "scene": 4,
+      "relative_clean_fft_error": 2.615443702636068e-08,
+      "measured_roundtrip_rel": 2.2459887816239643e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05000794007014656
+    },
+    {
+      "id": "D00007",
+      "scene": 8,
+      "relative_clean_fft_error": 2.630419253077125e-08,
+      "measured_roundtrip_rel": 2.1920835990840715e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04984165882161815
+    },
+    {
+      "id": "D00008",
+      "scene": 9,
+      "relative_clean_fft_error": 2.5745483796599016e-08,
+      "measured_roundtrip_rel": 2.3088662715053943e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05016191717557759
+    },
+    {
+      "id": "D00009",
+      "scene": 3,
+      "relative_clean_fft_error": 2.5789197336863607e-08,
+      "measured_roundtrip_rel": 2.1583876730346674e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04977752340425932
+    },
+    {
+      "id": "D00010",
+      "scene": 10,
+      "relative_clean_fft_error": 2.498729422009008e-08,
+      "measured_roundtrip_rel": 2.40575644738783e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04998979114992203
+    },
+    {
+      "id": "D00011",
+      "scene": 1,
+      "relative_clean_fft_error": 2.5534556443893404e-08,
+      "measured_roundtrip_rel": 2.175055726638675e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04995055251114215
+    },
+    {
+      "id": "D00012",
+      "scene": 11,
+      "relative_clean_fft_error": 2.4774191355224117e-08,
+      "measured_roundtrip_rel": 2.1706524933051696e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.050021276945425304
+    },
+    {
+      "id": "D00013",
+      "scene": 6,
+      "relative_clean_fft_error": 2.447932873637458e-08,
+      "measured_roundtrip_rel": 2.171141773033014e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.049677753372701465
+    },
+    {
+      "id": "D00014",
+      "scene": 5,
+      "relative_clean_fft_error": 2.5490226683165422e-08,
+      "measured_roundtrip_rel": 2.2784416842114297e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.049982606233896214
+    },
+    {
+      "id": "D00015",
+      "scene": 10,
+      "relative_clean_fft_error": 2.5796707361769365e-08,
+      "measured_roundtrip_rel": 2.2997100757038424e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05019692198315904
+    },
+    {
+      "id": "D00016",
+      "scene": 3,
+      "relative_clean_fft_error": 2.4959056964106784e-08,
+      "measured_roundtrip_rel": 2.2888578143920313e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04998969512124609
+    },
+    {
+      "id": "D00017",
+      "scene": 8,
+      "relative_clean_fft_error": 2.5836732232004884e-08,
+      "measured_roundtrip_rel": 2.2010823386153788e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04987574045798965
+    },
+    {
+      "id": "D00018",
+      "scene": 1,
+      "relative_clean_fft_error": 2.549943703475154e-08,
+      "measured_roundtrip_rel": 2.425260277050256e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.049698494095782704
+    },
+    {
+      "id": "D00019",
+      "scene": 12,
+      "relative_clean_fft_error": 2.4898213308793836e-08,
+      "measured_roundtrip_rel": 2.4988676727843995e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.050016759420421365
+    },
+    {
+      "id": "D00020",
+      "scene": 11,
+      "relative_clean_fft_error": 2.4953821025111624e-08,
+      "measured_roundtrip_rel": 2.4009435151128855e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04992392141164109
+    },
+    {
+      "id": "D00021",
+      "scene": 2,
+      "relative_clean_fft_error": 2.570844409781478e-08,
+      "measured_roundtrip_rel": 2.1122308169196913e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05023732100615567
+    },
+    {
+      "id": "D00022",
+      "scene": 4,
+      "relative_clean_fft_error": 2.6070059135120036e-08,
+      "measured_roundtrip_rel": 2.4915874519138015e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05024374986530636
+    },
+    {
+      "id": "D00023",
+      "scene": 9,
+      "relative_clean_fft_error": 2.5366381209455984e-08,
+      "measured_roundtrip_rel": 2.291078686766923e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05016281761180753
+    },
+    {
+      "id": "D00024",
+      "scene": 7,
+      "relative_clean_fft_error": 2.472445982601492e-08,
+      "measured_roundtrip_rel": 2.1499754154774564e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05019472311926844
+    },
+    {
+      "id": "D00025",
+      "scene": 11,
+      "relative_clean_fft_error": 2.493248971808289e-08,
+      "measured_roundtrip_rel": 2.361580300203059e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04996542717484482
+    },
+    {
+      "id": "D00026",
+      "scene": 1,
+      "relative_clean_fft_error": 2.5867740714338956e-08,
+      "measured_roundtrip_rel": 2.6740644898382016e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.0501824241367932
+    },
+    {
+      "id": "D00027",
+      "scene": 6,
+      "relative_clean_fft_error": 2.4956796633789763e-08,
+      "measured_roundtrip_rel": 2.1028725427640893e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05006138613628114
+    },
+    {
+      "id": "D00028",
+      "scene": 3,
+      "relative_clean_fft_error": 2.5529444510672848e-08,
+      "measured_roundtrip_rel": 2.3922581249280483e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.04996017455652066
+    },
+    {
+      "id": "D00029",
+      "scene": 5,
+      "relative_clean_fft_error": 2.6012781947471393e-08,
+      "measured_roundtrip_rel": 2.3919537284200487e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05009725608370665
+    },
+    {
+      "id": "D00030",
+      "scene": 8,
+      "relative_clean_fft_error": 2.5149118280561516e-08,
+      "measured_roundtrip_rel": 2.51077580060155e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.050068063960133705
+    },
+    {
+      "id": "D00031",
+      "scene": 7,
+      "relative_clean_fft_error": 2.584246960247547e-08,
+      "measured_roundtrip_rel": 2.046922560339226e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05013574268509955
+    },
+    {
+      "id": "D00032",
+      "scene": 2,
+      "relative_clean_fft_error": 2.5434587990657872e-08,
+      "measured_roundtrip_rel": 2.307251634192653e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05006313490633135
+    },
+    {
+      "id": "D00033",
+      "scene": 10,
+      "relative_clean_fft_error": 2.6348685577986443e-08,
+      "measured_roundtrip_rel": 2.1734135202677862e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.05033150240343541
+    },
+    {
+      "id": "D00034",
+      "scene": 9,
+      "relative_clean_fft_error": 2.54172504377745e-08,
+      "measured_roundtrip_rel": 2.392806379702961e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.049978592616157336
+    },
+    {
+      "id": "D00035",
+      "scene": 12,
+      "relative_clean_fft_error": 2.5836242074760496e-08,
+      "measured_roundtrip_rel": 2.0654482568716048e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.050064545676527114
+    },
+    {
+      "id": "D00036",
+      "scene": 4,
+      "relative_clean_fft_error": 2.5771893900081032e-08,
+      "measured_roundtrip_rel": 2.2870105453876022e-07,
+      "measured_vs_recomputed_clean_rms_mgal": 0.050033733706248244
+    }
+  ]
+}
