@@ -65,7 +65,7 @@ class WellEncoder(nn.Module):
 
 
 class Encoder(nn.Module):
-    def __init__(self, scales, use_background=False):
+    def __init__(self, scales, use_background=False, spectrum=False, gravity_input="spatial"):
         super().__init__()
         self.register_buffer("scale", torch.as_tensor(scales, dtype=torch.float32).reshape(1, 4, 1, 1))
         self.stages = nn.ModuleList()
@@ -99,12 +99,23 @@ class Encoder(nn.Module):
             else None
         )
 
+        self.spectral = None
+        self.gravity_input = gravity_input
+        if spectrum or gravity_input != "spatial":
+            from .spectrum import GzSpectrum
+
+            # Preserve the initialization of all pre-existing layers for paired trials.
+            with torch.random.fork_rng(devices=[]):
+                self.spectral = GzSpectrum(full=not spectrum)
+
     def forward(self, c):
         if not isinstance(c, Condition):
             raise TypeError("Condition only")
         f = c.obs.field
         b, _, h, w = f.shape
-        v = c.obs.valid
+        # Only this raster feeds local maps, including the B1 local path.
+        # In F trials the spectrum still sees the unmodified noisy observation.
+        v = torch.zeros_like(c.obs.valid) if self.gravity_input == "fourier" else c.obs.valid
         gy, gx = torch.meshgrid(
             (torch.arange(h, device=f.device) + 0.5) / h,
             (torch.arange(w, device=f.device) + 0.5) / w,
@@ -161,6 +172,8 @@ class Encoder(nn.Module):
             if c.profile != "C3-code" or c.background is None:
                 raise ValueError("denied M")
             parts.append(tokens(self.M((c.background - 2500) / 500)))
+        if self.spectral is not None:
+            parts.append(self.spectral(c.obs))
         parts.append(wt)
         full = torch.cat(parts, 1)
         fused = self.fusion(full, src_key_padding_mask=F.pad(mask, (full.shape[1] - mask.shape[1], 0)))

@@ -1,0 +1,14 @@
+route: acode
+profile: C3-code
+target_kind: generator_parameters
+microbatch: 16
+effective_batch: 16
+lr: 0.0002
+weight_decay: 0.00001
+warmup: 500
+max_steps: null
+max_epochs: 300
+every_epochs: 5
+every_steps: null
+patience: 15
+spectrum: true

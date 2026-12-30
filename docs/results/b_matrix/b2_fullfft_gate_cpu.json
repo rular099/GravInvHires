@@ -1,0 +1,305 @@
+{
+  "passed": true,
+  "train_key": "D00001",
+  "split_hash": "fdafac13da9bb057b6799236e40e4f8771214d83cb344abac4b0f96ffdff38a7",
+  "code_hash": "28b33c1eeedaf1eb8f905c0c2ce71641b967b4b780923099a2b4b3e07d8c7e85",
+  "config": {
+    "route": "b2",
+    "profile": "C2",
+    "target_kind": "absolute_density",
+    "microbatch": 8,
+    "effective_batch": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup": 2000,
+    "max_epochs": null,
+    "max_steps": 100000,
+    "every_epochs": null,
+    "every_steps": 2000,
+    "patience": 20,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "spectrum": false,
+    "gravity_input": "fourier",
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 20.0,
+      "well_bias": 10.0,
+      "subtract_mean": true
+    },
+    "spectral_input": {
+      "source": "obs.field[:,0] after noise and centering",
+      "method": "rfft2_ortho",
+      "independent_observation": false,
+      "window": null,
+      "frequency_unit": "cycles/km",
+      "max_radial_frequency": null,
+      "features": [
+        "compressed_real",
+        "compressed_imag",
+        "log_amplitude",
+        "fx",
+        "fy"
+      ]
+    },
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "latent FM + 0.1 * mean conditional Laplace detail NLL",
+    "architecture": {
+      "latent_zyx": [
+        30,
+        100,
+        100
+      ],
+      "codec": "mean_normalized_haar_2x2",
+      "details": "conditional_factorized_laplace",
+      "minimum_scale_kg_m3": 0.5,
+      "detail_nll_weight": 0.1,
+      "detail_seed_offset": 2000003
+    },
+    "posterior_draw_batch": 8,
+    "sampler_nfe": 32,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729
+    ],
+    "decoder": "Heun_latent_with_stochastic_details",
+    "extra_physics_loss_weight": 0.0
+  },
+  "device": "cpu",
+  "parameters": 4387634,
+  "initial": {
+    "rss_peak_kib": 2098940,
+    "available": 101002952704,
+    "io": {
+      "rchar": 214820744,
+      "wchar": 20230,
+      "read_bytes": 12288,
+      "write_bytes": 0
+    }
+  },
+  "peak": {
+    "rss_peak_kib": 2098940,
+    "available": 101448826880,
+    "io": {
+      "rchar": 313196475,
+      "wchar": 20230,
+      "read_bytes": 12288,
+      "write_bytes": 0
+    }
+  },
+  "loss": 2.913550853729248,
+  "grad_norm": 15.079380989074707,
+  "gradient_checks": {
+    "spectrum": 0.09772969037294388,
+    "details": 0.0587586872279644,
+    "latent": 2.1844451427459717
+  },
+  "elapsed_s": 14.691249303519726,
+  "optimizer_steps": 0,
+  "diagnostic": {
+    "rows": [
+      {
+        "scenario": 1,
+        "id": "D08003",
+        "density_rmse": 9.522367477416992,
+        "contrast_rmse": 13.338153839111328,
+        "well_rmse": 3.741032361984253,
+        "deep_anomaly_relative": 0.0906195342540741,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.4777500033378601,
+        "gz_rms": 0.06572918593883514,
+        "exact_max": 0.00030517578125,
+        "exact_gz_rms": 1.697304838899072e-07
+      },
+      {
+        "scenario": 2,
+        "id": "D08001",
+        "density_rmse": 13.39549446105957,
+        "contrast_rmse": 18.711210250854492,
+        "well_rmse": 7.923107147216797,
+        "deep_anomaly_relative": 0.09380897134542465,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.40072500705718994,
+        "gz_rms": 0.08511503785848618,
+        "exact_max": 0.0003662109375,
+        "exact_gz_rms": 1.6380754175315815e-07
+      },
+      {
+        "scenario": 3,
+        "id": "D08010",
+        "density_rmse": 13.561113357543945,
+        "contrast_rmse": 18.42906379699707,
+        "well_rmse": 23.62598419189453,
+        "deep_anomaly_relative": 0.05563749000430107,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.2610749900341034,
+        "gz_rms": 0.13051703572273254,
+        "exact_max": 0.00030517578125,
+        "exact_gz_rms": 1.9271524820396735e-07
+      },
+      {
+        "scenario": 4,
+        "id": "D08011",
+        "density_rmse": 13.262675285339355,
+        "contrast_rmse": 18.136009216308594,
+        "well_rmse": 22.833818435668945,
+        "deep_anomaly_relative": 0.07210493832826614,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.4535500109195709,
+        "gz_rms": 0.10542450100183487,
+        "exact_max": 0.0003662109375,
+        "exact_gz_rms": 1.9631799830222008e-07
+      },
+      {
+        "scenario": 5,
+        "id": "D08004",
+        "density_rmse": 13.058249473571777,
+        "contrast_rmse": 17.69038963317871,
+        "well_rmse": 20.63432502746582,
+        "deep_anomaly_relative": 0.06762617826461792,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.4768500030040741,
+        "gz_rms": 0.12319838255643845,
+        "exact_max": 0.0003662109375,
+        "exact_gz_rms": 2.446717530801834e-07
+      },
+      {
+        "scenario": 6,
+        "id": "D08006",
+        "density_rmse": 12.623173713684082,
+        "contrast_rmse": 17.099964141845703,
+        "well_rmse": 8.036417007446289,
+        "deep_anomaly_relative": 0.09030649811029434,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.4929499924182892,
+        "gz_rms": 0.09632489085197449,
+        "exact_max": 0.00030517578125,
+        "exact_gz_rms": 1.889749796646356e-07
+      },
+      {
+        "scenario": 7,
+        "id": "D08007",
+        "density_rmse": 10.97746753692627,
+        "contrast_rmse": 14.551575660705566,
+        "well_rmse": 7.985375881195068,
+        "deep_anomaly_relative": 0.08618510514497757,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.5102750062942505,
+        "gz_rms": 0.07930376380681992,
+        "exact_max": 0.0003662109375,
+        "exact_gz_rms": 1.927806465573667e-07
+      },
+      {
+        "scenario": 8,
+        "id": "D08009",
+        "density_rmse": 12.881973266601562,
+        "contrast_rmse": 17.60844612121582,
+        "well_rmse": 7.584603309631348,
+        "deep_anomaly_relative": 0.10477837920188904,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.6593499779701233,
+        "gz_rms": 0.0762433111667633,
+        "exact_max": 0.00030517578125,
+        "exact_gz_rms": 1.7667323959358328e-07
+      },
+      {
+        "scenario": 9,
+        "id": "D08005",
+        "density_rmse": 12.704150199890137,
+        "contrast_rmse": 17.22332191467285,
+        "well_rmse": 6.316338539123535,
+        "deep_anomaly_relative": 0.04435253143310547,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.7409250140190125,
+        "gz_rms": 0.13085007667541504,
+        "exact_max": 0.0003662109375,
+        "exact_gz_rms": 2.4376541318815725e-07
+      },
+      {
+        "scenario": 10,
+        "id": "D08008",
+        "density_rmse": 14.617353439331055,
+        "contrast_rmse": 20.211687088012695,
+        "well_rmse": 7.339517593383789,
+        "deep_anomaly_relative": 0.09919819980859756,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.5424000024795532,
+        "gz_rms": 0.1032334566116333,
+        "exact_max": 0.0003662109375,
+        "exact_gz_rms": 1.7490064863068255e-07
+      },
+      {
+        "scenario": 11,
+        "id": "D08002",
+        "density_rmse": 17.210243225097656,
+        "contrast_rmse": 23.620805740356445,
+        "well_rmse": 8.98961067199707,
+        "deep_anomaly_relative": 0.1336243450641632,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.8176249861717224,
+        "gz_rms": 0.09987097233533859,
+        "exact_max": 0.00030517578125,
+        "exact_gz_rms": 1.7039488398040703e-07
+      },
+      {
+        "scenario": 12,
+        "id": "D08012",
+        "density_rmse": 14.312032699584961,
+        "contrast_rmse": 19.4856014251709,
+        "well_rmse": 11.20246410369873,
+        "deep_anomaly_relative": 0.0910663828253746,
+        "interface_columns": 40000,
+        "interface_mae_km": 0.5055500268936157,
+        "gz_rms": 0.1015443354845047,
+        "exact_max": 0.00030517578125,
+        "exact_gz_rms": 1.7301466925800923e-07
+      }
+    ],
+    "coarse_only": {
+      "density_rmse": 13.177191178003946,
+      "contrast_rmse": 18.008852402369182,
+      "well_rmse": 11.351049522558847,
+      "deep_anomaly_relative": 0.0857757128154238,
+      "interface_columns": 40000.0,
+      "interface_mae_km": 0.5282520850499471,
+      "gz_rms": 0.0997795791675647,
+      "exact_max": 0.000335693359375,
+      "exact_gz_rms": 1.9064562550852315e-07
+    },
+    "fixed_state_mean_error": 5.960464477539063e-08,
+    "untrained_detail_difference_rms": 94.04669952392578,
+    "note": "12 validation codec cases. Exact uses all coefficients only as an algebraic control. No inversion."
+  }
+}

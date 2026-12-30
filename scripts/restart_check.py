@@ -12,7 +12,7 @@ from gravity_bayes.profile import guard
 
 def test(cfg, root, runs, device):
     start = time.monotonic()
-    base = root / "restarts" / f"{cfg.route}_{int(time.time())}"
+    base = root / "restarts" / f"{cfg.experiment}_{int(time.time())}"
 
     def train(which, k, resume=False):
         return run_training(cfg, root, runs, device, base / which, resume, k)
@@ -55,7 +55,7 @@ def test(cfg, root, runs, device):
         elapsed_s=time.monotonic() - start,
         resources=guard(cfg, device, root),
     )
-    write(runs / "profiles" / f"{cfg.route}_restart.json", report)
+    write(runs / "profiles" / f"{cfg.experiment}_restart.json", report)
     print(report, flush=True)
 
 
