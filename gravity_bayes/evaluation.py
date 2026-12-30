@@ -12,7 +12,7 @@ from .data.audit import write
 def forecasts(model, context, cfg, n, seed):
     if n < 1:
         raise ValueError("empty posterior")
-    if cfg.route == "b0":
+    if cfg.grid:
         return None, model.iter_samples(context, n, seed, steps=cfg.heun_steps)
     params = model.sample(context, n, seed)
     return params, model.iter_render(params, context)
@@ -105,12 +105,24 @@ def score_case(model, store, key, n, device, seed, output=None):
     # Fixed spatial subgrid for proper scores. Never infer quantiles from means.
     sub = unknown[:, 4::10, 4::10]
     pieces = []
+    fine_pieces = []
+    if cfg.route == "b2":
+        from .models.b_latent import analyze
+
+        # Keep only 2x2 patches for which all four pixels are unknown rock.
+        fine_mask = unknown.unfold(1, 2, 2).unfold(2, 2, 2).all((-2, -1))[:, 2::5, 2::5].repeat(3, 1, 1)
+
+        def fine(volume):
+            return analyze(volume.unsqueeze(0))[1][0, :, 2::5, 2::5][fine_mask]
+
     for i, rho in enumerate(stream, 1):
         x = rho[0].to(device=device, dtype=torch.float32)
         diff = x - mean
         mean += diff / i
         m2 += diff * (x - mean)
         pieces.append(x[:, 4::10, 4::10][sub])
+        if cfg.route == "b2":
+            fine_pieces.append(fine(x))
         if output is not None:
             np.save(output / f"draw_{i:05}.npy", x.cpu().numpy(), allow_pickle=False)
     if i != n or not torch.isfinite(mean).all():
@@ -158,6 +170,10 @@ def score_case(model, store, key, n, device, seed, output=None):
         posterior_sd=float((m2[unknown].clamp_min(0) / n).sqrt().mean()),
     )
     result.update(intervals(torch.stack(pieces), truth[:, 4::10, 4::10][sub]))
+    if cfg.route == "b2":
+        result.update(
+            {"haar_detail_" + k: v for k, v in intervals(torch.stack(fine_pieces), fine(truth)).items()}
+        )
     if cfg.route == "acode":
         result.update(acode_diagnostics(model, ctx, draws, target))
     result.update(physical_scores(mean, truth, c))

@@ -1,0 +1,53 @@
+{
+  "seed": 1729,
+  "split": "val",
+  "selected": "minimum existing validation score",
+  "runs": {
+    "B0-S": {
+      "status": "finished",
+      "step": 100000,
+      "utc": 1798522371.9135642,
+      "selected_step": 90000,
+      "cases": 100,
+      "mean": {
+        "unknown_rmse": 82.90109149932861,
+        "deep_anomaly_relative": 0.7889047753810883,
+        "contrast_rmse": 82.88311080932617,
+        "holdout_rmse": 78.58756328582764,
+        "crps": 57.97234214782715,
+        "cover90": 0.937090026140213,
+        "width90": 508.6419808959961,
+        "gz_rms": 0.7280148440599441,
+        "whitened_rms": 14.595819244384765
+      }
+    },
+    "B0-F": {
+      "status": "running",
+      "step": 750,
+      "utc": 1798616457.086868
+    },
+    "B0-SF": {
+      "status": "no_heartbeat"
+    },
+    "B1-S": {
+      "status": "no_heartbeat"
+    },
+    "B1-F": {
+      "status": "no_heartbeat"
+    },
+    "B1-SF": {
+      "status": "no_heartbeat"
+    },
+    "B2-S": {
+      "status": "no_heartbeat"
+    },
+    "B2-F": {
+      "status": "no_heartbeat"
+    },
+    "B2-SF": {
+      "status": "no_heartbeat"
+    }
+  },
+  "paired_differences": {},
+  "bootstrap": "1000 resamples of matched validation parents"
+}
