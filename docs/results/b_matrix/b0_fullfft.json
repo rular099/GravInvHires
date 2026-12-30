@@ -1,0 +1,174 @@
+{
+  "route": "b0",
+  "profile": "C2",
+  "target_kind": "absolute_density",
+  "device": "K100_AI",
+  "passed": true,
+  "phase": "three_real_microbatches_pilot_not_production",
+  "initial": {
+    "rss_peak_kib": 996948,
+    "allocated_peak": 0,
+    "reserved_peak": 2097152,
+    "free_vram": 65286074368,
+    "total_vram": 68702699520,
+    "available": 106026250240,
+    "io": {
+      "rchar": 22968099,
+      "wchar": 4,
+      "read_bytes": 0,
+      "write_bytes": 0
+    }
+  },
+  "peak": {
+    "rss_peak_kib": 4345916,
+    "allocated_peak": 4715605504,
+    "reserved_peak": 5739905024,
+    "free_vram": 57935585280,
+    "total_vram": 68702699520,
+    "available": 103066992640,
+    "io": {
+      "rchar": 982596993,
+      "wchar": 10402981,
+      "read_bytes": 124698624,
+      "write_bytes": 270336
+    }
+  },
+  "elapsed_s": 17.422300105914474,
+  "sample_s": 0.9664982799440622,
+  "repeated_relative": 0.0,
+  "repeated_max": 0.0,
+  "draw_mae": 564.113037109375,
+  "params": 6873406,
+  "rows": [
+    {
+      "keys": [
+        "D00001",
+        "D00002",
+        "D00003",
+        "D00004",
+        "D00005",
+        "D00006",
+        "D00007",
+        "D00008"
+      ],
+      "loss": 3.3472161293029785,
+      "grad_norm": 1.4202399253845215,
+      "io_s": 0.11388073116540909,
+      "compute_s": 11.005374975502491
+    },
+    {
+      "keys": [
+        "D00009",
+        "D00010",
+        "D00011",
+        "D00012",
+        "D00013",
+        "D00014",
+        "D00015",
+        "D00016"
+      ],
+      "loss": 3.204638957977295,
+      "grad_norm": 1.3391265869140625,
+      "io_s": 0.1060955747961998,
+      "compute_s": 0.4726104587316513
+    },
+    {
+      "keys": [
+        "D00017",
+        "D00018",
+        "D00019",
+        "D00020",
+        "D00021",
+        "D00022",
+        "D00023",
+        "D00024"
+      ],
+      "loss": 3.24822998046875,
+      "grad_norm": 2.5952017307281494,
+      "io_s": 0.12943082116544247,
+      "compute_s": 0.4668659530580044
+    }
+  ],
+  "config": {
+    "route": "b0",
+    "profile": "C2",
+    "target_kind": "absolute_density",
+    "microbatch": 8,
+    "effective_batch": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup": 2000,
+    "max_epochs": null,
+    "max_steps": 100000,
+    "every_epochs": null,
+    "every_steps": 2000,
+    "patience": 20,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "spectrum": false,
+    "gravity_input": "fourier",
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 20.0,
+      "well_bias": 10.0,
+      "subtract_mean": true
+    },
+    "spectral_input": {
+      "source": "obs.field[:,0] after noise and centering",
+      "method": "rfft2_ortho",
+      "independent_observation": false,
+      "window": null,
+      "frequency_unit": "cycles/km",
+      "max_radial_frequency": null,
+      "features": [
+        "compressed_real",
+        "compressed_imag",
+        "log_amplitude",
+        "fx",
+        "fy"
+      ]
+    },
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "conditional FM",
+    "sampler_nfe": 32,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729
+    ],
+    "decoder": "Heun",
+    "extra_physics_loss_weight": 0.0
+  },
+  "split_hash": "fdafac13da9bb057b6799236e40e4f8771214d83cb344abac4b0f96ffdff38a7"
+}

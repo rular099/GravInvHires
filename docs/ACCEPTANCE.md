@@ -8,7 +8,7 @@
 | T06、T07、T08 | tests/test_flow.py、test_acode.py、test_projection.py | 仅已启用的表示；场景 1 不包含折叠半相位和 Body 密度头，尚无多场景流 |
 | T09、T10 | tests/test_b_grid.py | 硬约束路径、软柱可变及条件梯度；正式 B0 用软柱 |
 | T11 | tests/test_projection.py | 单层组排序、断层、侵入体和边界；无通用多层组或全部拓扑保证 |
-| T14 | 未执行 | B1、大网格、新真值不在本轮实施范围 |
+| T14 | tests/test_b_matrix.py、scripts/grid_gate.py | B1 在真实 200 网格与 256 扩展特征上通过 CPU 分块等价检查，GPU 复核待排队。尚无大网格实测 |
 | T15 | gravity_bayes/profile.py、scripts/restart_check.py | 设备重复采样、下一批和权重检查，受设备浮点误差影响 |
 | T17 | B0.md、FLOW_BENCHMARK.md | 解析 G 和双解 M，独立低维检验，无全网格校准结论 |
 | T18 | tests/test_runtime.py、gravity_bayes/training.py | 配置、目标种类、先验、噪声、资源、输入权限、源码哈希和环境锁 |

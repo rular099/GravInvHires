@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "train_key": "D00001",
+  "split_hash": "fdafac13da9bb057b6799236e40e4f8771214d83cb344abac4b0f96ffdff38a7",
+  "code_hash": "28b33c1eeedaf1eb8f905c0c2ce71641b967b4b780923099a2b4b3e07d8c7e85",
+  "config": {
+    "route": "b1",
+    "profile": "C2",
+    "target_kind": "absolute_density",
+    "microbatch": 8,
+    "effective_batch": 8,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "warmup": 2000,
+    "max_epochs": null,
+    "max_steps": 100000,
+    "every_epochs": null,
+    "every_steps": 2000,
+    "patience": 20,
+    "seed": 1729,
+    "mode": "gz_only",
+    "noise_gz": 0.05,
+    "noise_gradient": 0.5,
+    "endpoint_sigma": 0.001,
+    "heun_steps": 16,
+    "ema": 0.999,
+    "clip": 1.0,
+    "precision": "float32",
+    "posterior_samples": 32,
+    "posterior_every": 10000,
+    "checkpoint_every": 250,
+    "min_available_gib": 20,
+    "min_free_vram_gib": 10,
+    "min_free_disk_gib": 15,
+    "spectrum": false,
+    "gravity_input": "spatial",
+    "noise": {
+      "mode": "gz_only",
+      "gz_sigma": 0.05,
+      "gradient_sigma": 0.5,
+      "well_sigma": 20.0,
+      "well_bias": 10.0,
+      "subtract_mean": true
+    },
+    "spectral_input": null,
+    "grid_zyx": [
+      30,
+      200,
+      200
+    ],
+    "spacing_xyz_m": [
+      1000,
+      1000,
+      1000
+    ],
+    "observation_z_m": -100,
+    "physics": "legacy_800_v1",
+    "oracle": false,
+    "loss": "conditional FM",
+    "architecture": {
+      "global_yx": [
+        128,
+        128
+      ],
+      "modes": [
+        16,
+        16
+      ],
+      "width": 64,
+      "blocks": 4,
+      "global_pad": 26,
+      "local_width": 48,
+      "dilations": [
+        1,
+        2,
+        4,
+        1,
+        2,
+        4
+      ],
+      "core": 128,
+      "halo": 32,
+      "tile_policy": "all core pixels once"
+    },
+    "posterior_draw_batch": 8,
+    "sampler_nfe": 32,
+    "prior": "existing_gempy_10000",
+    "seafloor": "supplied_generator_depth",
+    "rho_normalization": [
+      2500,
+      500
+    ],
+    "training_seeds": [
+      1729
+    ],
+    "decoder": "Heun_tiled",
+    "extra_physics_loss_weight": 0.0
+  },
+  "device": "cpu",
+  "parameters": 19152588,
+  "initial": {
+    "rss_peak_kib": 676408,
+    "available": 99483504640,
+    "io": {
+      "rchar": 22987715,
+      "wchar": 0,
+      "read_bytes": 12288,
+      "write_bytes": 0
+    }
+  },
+  "peak": {
+    "rss_peak_kib": 2035328,
+    "available": 98105421824,
+    "io": {
+      "rchar": 54223356,
+      "wchar": 0,
+      "read_bytes": 12288,
+      "write_bytes": 0
+    }
+  },
+  "loss": 3.71636962890625,
+  "grad_norm": 50.09718704223633,
+  "gradient_checks": {
+    "fno": 0.12813811004161835,
+    "local": 2.8866286277770996
+  },
+  "elapsed_s": 55.706311002373695,
+  "optimizer_steps": 0,
+  "diagnostic": {
+    "radius": 28,
+    "halo": 32,
+    "core": 128,
+    "200": {
+      "relative": 0.0,
+      "order": 0.0,
+      "norm": 661.94873046875
+    },
+    "velocity_relative": 2.1825188767365944e-08,
+    "256": {
+      "relative": 0.0,
+      "order": 0.0,
+      "norm": 855.5565795898438
+    }
+  }
+}

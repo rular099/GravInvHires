@@ -1,0 +1,46 @@
+{
+  "snapshots": {
+    "b0_gz_only_3141": {
+      "step": 3170,
+      "utc": 1798615459.2269962,
+      "status": "paused",
+      "loss": 1.0091276168823242,
+      "step_s": 0.6333869099617004
+    },
+    "b0_fullfft_gz_only_1729": {
+      "step": 750,
+      "utc": 1798616457.086868,
+      "status": "running",
+      "resources": {
+        "rss_peak_kib": 4218056,
+        "allocated_peak": 4743547392,
+        "reserved_peak": 5771362304,
+        "free_vram": 57907896320,
+        "total_vram": 68702699520,
+        "available": 102963322880,
+        "io": {
+          "rchar": 34485498476,
+          "wchar": 332650554,
+          "read_bytes": 3437428736,
+          "write_bytes": 0
+        }
+      },
+      "loss": 1.1715383529663086,
+      "step_s": 0.5854989923536777
+    }
+  },
+  "active_seed": 1729,
+  "paired_training_key_check": {
+    "through": 750,
+    "logged_batches": 35,
+    "matched": true,
+    "first_loss_spatial": 3.3444480895996094,
+    "first_loss_fourier": 3.3444480895996094,
+    "median_fourier_step_s_from_25": 0.6127065308392048
+  },
+  "pins": {
+    "b1": "00930017e65a5fc5adcc4fa14f8769d6fd9e9f0e",
+    "b0": "237852166f0da42f41af1b1f4f01664b23f48005",
+    "b2": "00930017e65a5fc5adcc4fa14f8769d6fd9e9f0e"
+  }
+}
