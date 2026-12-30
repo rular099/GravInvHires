@@ -81,3 +81,42 @@ def test_preserve_baseline_and_separate_artifacts(name):
     assert all(torch.equal(v, after[k]) for k, v in before.items())
     assert all(k.startswith("encoder.spectral.") for k in after.keys() - before.keys())
     assert augmented.encoder.spectral(ob()).shape == (1, 32, 128)
+
+
+def test_complete_spectrum_inverse_and_paired_routing():
+    from gravity_bayes.data.conditions import Condition, WellSet
+
+    obs = ob()
+    zeros = torch.zeros(1, 1, 1)
+    mask = zeros.bool()
+    wells = WellSet(torch.zeros(1, 1, 2), zeros, zeros, zeros, mask, mask, zeros, mask)
+    ocean = torch.ones(1, 1, 200, 200)
+    c = Condition(obs, wells, ocean, ocean.bool(), zeros, zeros, mask, mask, "C2", ())
+    f = Config.read("configs/b0_f.yaml")
+    joint = Config.read("configs/b0_sf.yaml")
+    with pytest.raises(ValueError):
+        replace(f, seed=3141)
+    with pytest.raises(ValueError):
+        replace(f, spectrum=True)
+    encoders = []
+    for cfg in [Config.read("configs/b_grid_200.yaml"), f, joint]:
+        torch.manual_seed(cfg.seed)
+        encoders.append(build(cfg, [70, 26, 25, 40]).encoder.eval())
+    with torch.no_grad():
+        s, freq, both = [e(c) for e in encoders]
+        x = encoders[1].spectral.features(obs)
+        assert torch.equal(x, encoders[2].spectral.features(obs))
+        assert x.shape == (1, 5, 200, 101)
+        z = torch.complex(x[:, 0], x[:, 1]) * (
+            obs.noise.gz_sigma * x[:, 2].expm1() / x[:, 2].clamp_min(1e-12)
+        )
+        recovered = torch.fft.irfft2(torch.fft.ifftshift(z, dim=-2), norm="ortho")
+        torch.testing.assert_close(recovered, obs.field[:, 0], atol=5e-5, rtol=1e-5)
+        assert torch.equal(s["raster"], both["raster"])
+        assert freq["raster"][:, :12].count_nonzero() == 0
+        assert torch.equal(freq["raster"][:, 12:], s["raster"][:, 12:])
+        obs.field[:, 0].neg_()
+        neg = encoders[1](c)
+        assert all(torch.equal(a, b) for a, b in zip(freq["maps"], neg["maps"]))
+        assert not torch.equal(freq["h"], neg["h"])
+        assert not torch.equal(both["maps"][0], encoders[2](c)["maps"][0])

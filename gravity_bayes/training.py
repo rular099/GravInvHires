@@ -30,6 +30,7 @@ def verification(store, runs):
         profile["config"]["microbatch"] != cfg.microbatch
         or profile["config"]["heun_steps"] != cfg.heun_steps
         or profile["config"].get("spectrum", False) != cfg.spectrum
+        or profile["config"].get("gravity_input", "spatial") != cfg.gravity_input
     ):
         raise RuntimeError("profile the requested batch and solver first")
     if audit["failures"] or read(store.out / "missing.json"):
@@ -49,7 +50,7 @@ def verification(store, runs):
 
         transform(pack(list(store.labels.values()), "cpu"))
     elif not (audit["scope"] == "all" and len(store.records) == 10000):
-        raise RuntimeError("B0 requires complete audit")
+        raise RuntimeError("Grid models require complete audit")
 
 
 def identity(store):
@@ -169,11 +170,12 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
             not restart["passed"]
             or restart["scope"] != store.audit["scope"]
             or restart["config"].get("spectrum", False) != cfg.spectrum
+            or restart["config"].get("gravity_input", "spatial") != cfg.gravity_input
             or restart["config"]["effective_batch"] != cfg.effective_batch
         ):
             raise RuntimeError("checkpoint regression missing for this data scope")
     train = store.splits["train"]
-    if pilot and cfg.route == "b0" and store.audit["scope"] != "all":
+    if pilot and cfg.grid and store.audit["scope"] != "all":
         # Only the first 36 training cases were staged for the pilot.
         train = train[:36]
     val = store.splits["val"]
@@ -191,7 +193,7 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
     model = build(cfg, store.scales).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: schedule(cfg, i, maximum))
-    ema = copy.deepcopy(model).eval().requires_grad_(False) if cfg.route == "b0" else None
+    ema = copy.deepcopy(model).eval().requires_grad_(False) if cfg.grid else None
     step, checks, stale, best = 0, 0, 0, float("inf")
     if resume:
         state = load_checkpoint(path / "last.pt")
@@ -290,11 +292,9 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
             checks += 1
             selected = ema if ema is not None else model
             valid = validate(selected, store, val, device)
-            full = step == total or (
-                step % cfg.posterior_every == 0 if cfg.route == "b0" else checks % 5 == 0
-            )
+            full = step == total or (step % cfg.posterior_every == 0 if cfg.grid else checks % 5 == 0)
             summary = dict(step=step, validation_loss=valid, full=full)
-            if full or cfg.route != "b0":
+            if full or not cfg.grid:
                 cohort = val[:100] if full else val[:8]
                 means = evaluate(
                     selected,
@@ -310,7 +310,7 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
                 penalty = abs(means["cover90"] - 0.9)
                 score = (
                     penalty + means["contrast_rmse"] / 500 + means["crps"] / 500
-                    if cfg.route == "b0"
+                    if cfg.grid
                     else valid + penalty
                 )
                 improved = score < best
@@ -319,7 +319,7 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
                 stale = (
                     0
                     if improved
-                    else stale + (cfg.posterior_every // cfg.every_steps if cfg.route == "b0" else 1)
+                    else stale + (cfg.posterior_every // cfg.every_steps if cfg.grid else 1)
                 )
                 summary.update(score=score, best=best, patience_used=stale)
             recorder.record_metrics(summary)

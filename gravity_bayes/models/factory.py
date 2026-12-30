@@ -2,7 +2,12 @@ from .encoder import Encoder
 
 
 def build(cfg, scales):
-    enc = Encoder(scales, use_background=cfg.route == "acode", spectrum=cfg.spectrum)
+    enc = Encoder(
+        scales,
+        use_background=cfg.route == "acode",
+        spectrum=cfg.spectrum,
+        gravity_input=cfg.gravity_input,
+    )
     if cfg.route == "acode":
         from .a_code import ACode
 

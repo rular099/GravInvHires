@@ -66,7 +66,7 @@ class Store:
 
     def target(self, keys, with_volume=False):
         rho = None
-        if with_volume or self.cfg.route == "b0":
+        if with_volume or self.cfg.grid:
             rho = torch.from_numpy(
                 np.stack(
                     [np.load(self.root / self.records[k]["density"], allow_pickle=False) for k in keys]

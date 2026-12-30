@@ -65,7 +65,7 @@ class WellEncoder(nn.Module):
 
 
 class Encoder(nn.Module):
-    def __init__(self, scales, use_background=False, spectrum=False):
+    def __init__(self, scales, use_background=False, spectrum=False, gravity_input="spatial"):
         super().__init__()
         self.register_buffer("scale", torch.as_tensor(scales, dtype=torch.float32).reshape(1, 4, 1, 1))
         self.stages = nn.ModuleList()
@@ -100,19 +100,22 @@ class Encoder(nn.Module):
         )
 
         self.spectral = None
-        if spectrum:
+        self.gravity_input = gravity_input
+        if spectrum or gravity_input != "spatial":
             from .spectrum import GzSpectrum
 
             # Preserve the initialization of all pre-existing layers for paired trials.
             with torch.random.fork_rng(devices=[]):
-                self.spectral = GzSpectrum()
+                self.spectral = GzSpectrum(full=not spectrum)
 
     def forward(self, c):
         if not isinstance(c, Condition):
             raise TypeError("Condition only")
         f = c.obs.field
         b, _, h, w = f.shape
-        v = c.obs.valid
+        # Only this raster feeds local maps, including the B1 local path.
+        # In F trials the spectrum still sees the unmodified noisy observation.
+        v = torch.zeros_like(c.obs.valid) if self.gravity_input == "fourier" else c.obs.valid
         gy, gx = torch.meshgrid(
             (torch.arange(h, device=f.device) + 0.5) / h,
             (torch.arange(w, device=f.device) + 0.5) / w,

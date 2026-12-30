@@ -94,7 +94,7 @@ def profile(cfg, root, runs, device):
         sync(device)
 
         def sample(seed):
-            if cfg.route == "b0":
+            if cfg.grid:
                 return model.sample(ctx, 1, seed, steps=cfg.heun_steps)
             return model.render(model.sample(ctx, 1, seed), ctx)
 

@@ -12,7 +12,7 @@ from .data.audit import write
 def forecasts(model, context, cfg, n, seed):
     if n < 1:
         raise ValueError("empty posterior")
-    if cfg.route == "b0":
+    if cfg.grid:
         return None, model.iter_samples(context, n, seed, steps=cfg.heun_steps)
     params = model.sample(context, n, seed)
     return params, model.iter_render(params, context)

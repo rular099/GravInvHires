@@ -22,15 +22,19 @@ def tapered_fft(gz, window):
 class GzSpectrum(nn.Module):
     """Separate k-space coordinates and phase-preserving amplitude compression."""
 
-    def __init__(self):
+    def __init__(self, full=False):
         super().__init__()
-        self.register_buffer("window", edge_window())
+        self.full = full
         ky = torch.fft.fftshift(torch.fft.fftfreq(200, d=1.0))
         kx = torch.fft.rfftfreq(200, d=1.0)
         # The auxiliary branch resolves wavelengths >=4 km. All shorter
         # wavelengths remain available through the original spatial tensor.
-        fy, fx = torch.meshgrid(ky[50:151], kx[:51], indexing="ij")
-        self.register_buffer("passband", torch.hypot(fx, fy) <= 0.25)
+        if not full:
+            self.register_buffer("window", edge_window())
+            ky, kx = ky[50:151], kx[:51]
+        fy, fx = torch.meshgrid(ky, kx, indexing="ij")
+        if not full:
+            self.register_buffer("passband", torch.hypot(fx, fy) <= 0.25)
         self.register_buffer("cycles_per_km", torch.stack((fx, fy)))
         self.layers = nn.Sequential(
             nn.Conv2d(5, 16, 5, 2, 2),
@@ -58,8 +62,11 @@ class GzSpectrum(nn.Module):
         if not torch.isfinite(gz).all():
             raise ValueError("invalid gz")
         with torch.autocast(device_type=gz.device.type, enabled=False):
-            z = torch.fft.fftshift(tapered_fft(gz, self.window), dim=(-2,))
-            z = z[:, 50:151, :51].masked_fill(~self.passband, 0.0)
+            if self.full:
+                z = torch.fft.fftshift(torch.fft.rfft2(gz, norm="ortho"), dim=(-2,))
+            else:
+                z = torch.fft.fftshift(tapered_fft(gz, self.window), dim=(-2,))
+                z = z[:, 50:151, :51].masked_fill(~self.passband, 0.0)
             amp = z.abs()
             scale = torch.log1p(amp / obs.noise.gz_sigma)
             gain = scale / amp.clamp_min(1e-12)
