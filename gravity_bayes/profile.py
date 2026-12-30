@@ -130,7 +130,7 @@ def profile(cfg, root, runs, device):
         config=cfg.resolve(),
         split_hash=store.split_hash,
     )
-    write(runs / "profiles" / (cfg.route + ".json"), report)
+    write(runs / "profiles" / (cfg.experiment + ".json"), report)
     print(report["peak"], report["params"], sample_s, error, std, flush=True)
 
 
