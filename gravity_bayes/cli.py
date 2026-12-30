@@ -146,7 +146,7 @@ def main():
                 args.run
                 or runs
                 / ("train" if args.pilot_steps is None else "pilots")
-                / f"{cfg.route}_{cfg.mode}_{cfg.seed}"
+                / f"{cfg.experiment}_{cfg.mode}_{cfg.seed}"
             )
             try:
                 return run_training(cfg, root, runs, device, path, args.resume, args.pilot_steps)

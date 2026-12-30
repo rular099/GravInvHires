@@ -1,0 +1,29 @@
+{
+  "phase": "Real training row, untrained joint-input scoring path only, CPU, 2 draws x 1 Heun step, no accuracy claims",
+  "data": {
+    "b0_sf": {
+      "input_digest": "47c0889b2a0eb301d4053e94ff228edabfd02d8ae8f609203d4c984fb3658f8e",
+      "key": "D00001",
+      "params": 6873406,
+      "total_s": 2.6406802959972993,
+      "rss_peak_kib": 833800,
+      "fields": 42
+    },
+    "b1_sf": {
+      "input_digest": "47c0889b2a0eb301d4053e94ff228edabfd02d8ae8f609203d4c984fb3658f8e",
+      "key": "D00001",
+      "params": 19190156,
+      "total_s": 3.884772398043424,
+      "rss_peak_kib": 946620,
+      "fields": 42
+    },
+    "b2_sf": {
+      "input_digest": "47c0889b2a0eb301d4053e94ff228edabfd02d8ae8f609203d4c984fb3658f8e",
+      "key": "D00001",
+      "params": 4387634,
+      "total_s": 1.5564124289667234,
+      "rss_peak_kib": 946620,
+      "fields": 52
+    }
+  }
+}
