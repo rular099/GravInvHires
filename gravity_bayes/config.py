@@ -37,7 +37,17 @@ class Config:
     min_free_vram_gib: float = 10
     min_free_disk_gib: float = 15
 
+    spectrum: bool = False
+
+    @property
+    def experiment(self):
+        return self.route + ("_gzfft" if self.spectrum else "")
+
     def __post_init__(self):
+        if type(self.spectrum) is not bool or (
+            self.spectrum and (self.mode != "gz_only" or self.route not in {"b0", "acode"})
+        ):
+            raise ValueError("gz spectrum is available for A-code and B0 gz_only runs only")
         expected = {
             "acode": ("C3-code", "generator_parameters"),
             "b0": ("C2", "absolute_density"),
@@ -84,6 +94,17 @@ class Config:
         return dict(
             **asdict(self),
             noise=asdict(self.noise()),
+            spectral_input=dict(
+                source="obs.field[:,0] after noise and centering",
+                method="rfft2_ortho",
+                independent_observation=False,
+                window="cosine_20_cells_weighted_center",
+                frequency_unit="cycles/km",
+                max_radial_frequency=0.25,
+                features=["compressed_real", "compressed_imag", "log_amplitude", "fx", "fy"],
+            )
+            if self.spectrum
+            else None,
             grid_zyx=[30, 200, 200],
             spacing_xyz_m=[1000] * 3,
             observation_z_m=-100,

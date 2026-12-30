@@ -65,7 +65,7 @@ class WellEncoder(nn.Module):
 
 
 class Encoder(nn.Module):
-    def __init__(self, scales, use_background=False):
+    def __init__(self, scales, use_background=False, spectrum=False):
         super().__init__()
         self.register_buffer("scale", torch.as_tensor(scales, dtype=torch.float32).reshape(1, 4, 1, 1))
         self.stages = nn.ModuleList()
@@ -98,6 +98,14 @@ class Encoder(nn.Module):
             if use_background
             else None
         )
+
+        self.spectral = None
+        if spectrum:
+            from .spectrum import GzSpectrum
+
+            # Preserve the initialization of all pre-existing layers for paired trials.
+            with torch.random.fork_rng(devices=[]):
+                self.spectral = GzSpectrum()
 
     def forward(self, c):
         if not isinstance(c, Condition):
@@ -161,6 +169,8 @@ class Encoder(nn.Module):
             if c.profile != "C3-code" or c.background is None:
                 raise ValueError("denied M")
             parts.append(tokens(self.M((c.background - 2500) / 500)))
+        if self.spectral is not None:
+            parts.append(self.spectral(c.obs))
         parts.append(wt)
         full = torch.cat(parts, 1)
         fused = self.fusion(full, src_key_padding_mask=F.pad(mask, (full.shape[1] - mask.shape[1], 0)))

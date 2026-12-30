@@ -22,13 +22,14 @@ def verification(store, runs):
     audit = store.audit
     if cfg.route == "projection":
         raise RuntimeError("A1 failed the known-partition representation diagnostic. Pilot only.")
-    profile = read(runs / "profiles" / (cfg.route + ".json"))
+    profile = read(runs / "profiles" / (cfg.experiment + ".json"))
     rep = read(runs / "audit_s1" / "representation.json")
     if not (profile["passed"] and profile["split_hash"] == store.split_hash and rep["physics"]):
         raise RuntimeError("missing device, split or physics verification")
     if (
         profile["config"]["microbatch"] != cfg.microbatch
         or profile["config"]["heun_steps"] != cfg.heun_steps
+        or profile["config"].get("spectrum", False) != cfg.spectrum
     ):
         raise RuntimeError("profile the requested batch and solver first")
     if audit["failures"] or read(store.out / "missing.json"):
@@ -163,10 +164,11 @@ def run_training(cfg, root, runs, device, path, resume=False, pilot_steps=None):
     store = Store(root, runs, cfg, pilot=pilot)
     if not pilot:
         verification(store, runs)
-        restart = read(runs / "profiles" / f"{cfg.route}_restart.json")
+        restart = read(runs / "profiles" / f"{cfg.experiment}_restart.json")
         if (
             not restart["passed"]
             or restart["scope"] != store.audit["scope"]
+            or restart["config"].get("spectrum", False) != cfg.spectrum
             or restart["config"]["effective_batch"] != cfg.effective_batch
         ):
             raise RuntimeError("checkpoint regression missing for this data scope")
