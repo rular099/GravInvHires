@@ -1,0 +1,60 @@
+{
+  "device": "cpu",
+  "persisted_updates": 0,
+  "batch": 1,
+  "scope": "real train subset, forward/backward connectivity only",
+  "checks": [
+    {
+      "route": "acode",
+      "training_id": "D00011",
+      "backward_id": "D00011",
+      "initial_spectral_grad_norm": 0.8702766299247742,
+      "disposable_head_updates": 0,
+      "profile": "C3-code",
+      "mode": "gz_only",
+      "spectrum_shape": [
+        1,
+        5,
+        101,
+        51
+      ],
+      "token_shape": [
+        1,
+        32,
+        128
+      ],
+      "additional_parameters": 37568,
+      "ignored_unused_channels": true,
+      "loss": 51.37873077392578,
+      "spectral_grad_norm": 0.8702766299247742,
+      "seconds": 4.129736023023725,
+      "peak_rss_kib": 1012004
+    },
+    {
+      "route": "b0",
+      "training_id": "D00001",
+      "backward_id": "D00002",
+      "initial_spectral_grad_norm": 0.0,
+      "disposable_head_updates": 1,
+      "profile": "C2",
+      "mode": "gz_only",
+      "spectrum_shape": [
+        1,
+        5,
+        101,
+        51
+      ],
+      "token_shape": [
+        1,
+        32,
+        128
+      ],
+      "additional_parameters": 37568,
+      "ignored_unused_channels": true,
+      "loss": 3.197434425354004,
+      "spectral_grad_norm": 0.0014099465915933251,
+      "seconds": 24.886565405875444,
+      "peak_rss_kib": 1986300
+    }
+  ]
+}
